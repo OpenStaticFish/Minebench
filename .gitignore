@@ -32,3 +32,9 @@ report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
 
 # Finder (MacOS) folder config
 .DS_Store
+
+# website: generated assets, build output and review screenshots
+site/.vite
+site/public
+site/dist
+site/review

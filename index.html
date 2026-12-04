@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Loamlight is a small browser voxel sandbox prototype: procedural terrain, creative flight, block breaking and placing."
+    />
+    <meta name="theme-color" content="#0b1020" />
+    <title>Loamlight — a small voxel sandbox</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='32,6 60,20 32,34 4,20' fill='%237cc257'/%3E%3Cpolygon points='4,20 32,34 32,62 4,48' fill='%2385558a'/%3E%3Cpolygon points='60,20 32,34 32,62 60,48' fill='%235f3f29'/%3E%3Cpolygon points='32,13 45,20 32,27 19,20' fill='%23ffd27a'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <canvas id="game" aria-label="Loamlight game view"></canvas>
+    <div id="ui"></div>
+    <noscript>
+      <p style="position: fixed; inset: 0; display: grid; place-items: center; margin: 0; padding: 24px; color: #f5eedc; background: #0b1020; font: 16px system-ui, sans-serif; text-align: center">
+        Loamlight needs JavaScript and WebGL 2 to run.
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

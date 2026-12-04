@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Loamlight — a small voxel sandbox for your browser</title>
+    <meta
+      name="description"
+      content="Loamlight is a voxel sandbox prototype that runs in a desktop browser: seeded terrain with nine biomes, 21 block types to build with, and creative flight."
+    />
+    <meta name="theme-color" content="#0b1020" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='32,6 60,20 32,34 4,20' fill='%237cc257'/%3E%3Cpolygon points='4,20 32,34 32,62 4,48' fill='%2385558a'/%3E%3Cpolygon points='60,20 32,34 32,62 60,48' fill='%235f3f29'/%3E%3Cpolygon points='32,13 45,20 32,27 19,20' fill='%23ffd27a'/%3E%3C/svg%3E"
+    />
+    <link rel="preload" href="fonts/pixelify-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="./src/styles/main.css" />
+    <script>
+      // Marks that scripting is available, so controls that need it are only shown when they work.
+      document.documentElement.classList.add('js');
+    </script>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Loamlight — a small voxel sandbox for your browser" />
+    <meta
+      property="og:description"
+      content="A voxel sandbox prototype: seeded terrain, nine biomes, block building and creative flight, with no install."
+    />
+    <meta property="og:image" content="og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "VideoGame",
+        "name": "Loamlight",
+        "description": "A voxel sandbox prototype for the browser: seeded procedural terrain, nine biomes, block building and creative flight.",
+        "genre": "Sandbox",
+        "applicationCategory": "Game",
+        "operatingSystem": "Web browser with WebGL 2",
+        "isAccessibleForFree": true,
+        "image": "og-image.jpg"
+      }
+    </script>
+    <script type="module" src="./src/main.ts"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top">
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <polygon points="32,6 60,20 32,34 4,20" fill="#7cc257" />
+            <polygon points="4,20 32,34 32,62 4,48" fill="#85583a" />
+            <polygon points="60,20 32,34 32,62 60,48" fill="#5f3f29" />
+            <polygon points="32,13 45,20 32,27 19,20" fill="#ffd27a" />
+          </svg>
+          Loamlight
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <ul>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#screenshots">Screenshots</a></li>
+            <li><a href="#controls">Controls</a></li>
+            <li><a href="#tech">How it works</a></li>
+            <li><a href="#status">Status</a></li>
+          </ul>
+          <a class="btn btn-primary btn-small" href="play/">Play</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Hero -->
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <svg class="cloud cloud--1" viewBox="0 0 96 24" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="24" y="0" width="32" height="8" />
+          <rect x="8" y="8" width="64" height="8" />
+          <rect x="0" y="16" width="96" height="8" />
+        </svg>
+        <svg class="cloud cloud--2" viewBox="0 0 96 24" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="16" y="0" width="40" height="8" />
+          <rect x="0" y="8" width="80" height="8" />
+          <rect x="24" y="16" width="72" height="8" />
+        </svg>
+        <svg class="cloud cloud--3" viewBox="0 0 96 24" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="32" y="0" width="24" height="8" />
+          <rect x="8" y="8" width="72" height="8" />
+        </svg>
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Browser prototype · WebGL 2 · desktop</p>
+            <h1 id="hero-title">A small voxel sandbox for your browser</h1>
+            <p class="hero-tag">Dig in. Build up. Fly over.</p>
+            <p class="lead">
+              Loamlight is a creative-mode voxel sandbox prototype. It grows a seeded world of forests, deserts, snowy
+              taiga and mountains, lets you break and place 21 kinds of blocks, and gives you a pair of wings whenever
+              you want them. No install and no account: open the page and start walking.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="play/">Play the prototype</a>
+              <a class="btn" href="#controls">See the controls</a>
+            </div>
+            <ul class="hero-meta">
+              <li>Prototype build</li>
+              <li>Art and sound generated in code</li>
+              <li>Mouse and keyboard</li>
+            </ul>
+          </div>
+          <figure class="shot" data-shot="in-game" data-title="In game">
+            <div class="shot-frame">
+              <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>Loamlight · in game</span></div>
+              <img
+                class="shot-image"
+                src="screenshots/in-game-1280.webp"
+                srcset="
+                  screenshots/in-game-640.webp   640w,
+                  screenshots/in-game-960.webp   960w,
+                  screenshots/in-game-1280.webp 1280w,
+                  screenshots/in-game-1600.webp 1600w
+                "
+                sizes="(max-width: 919px) 92vw, 620px"
+                width="1600"
+                height="900"
+                alt="In-game view from the default spawn: a snowy shore in the foreground, a frozen lake, pine trees, and a terraced mountain under a blue sky with block-shaped clouds. The HUD shows the movement mode, the player's position and a nine-slot block hotbar."
+                fetchpriority="high"
+                decoding="async"
+              />
+              <div class="shot-missing">
+                <strong>Game screenshot not found</strong>
+                <p>Run <code>bun run shots</code> in the repository, then rebuild the site.</p>
+              </div>
+            </div>
+            <figcaption>The default spawn, with the HUD: movement mode, position and the nine-slot hotbar.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <div class="strata" aria-hidden="true"></div>
+
+      <!-- Pitch -->
+      <section class="section" id="about" aria-labelledby="about-title">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="about-title">A slice, not a saga</h2>
+            <p>
+              Loamlight is a prototype: one compact creative-mode slice, built to feel like a game rather than a tech
+              demo. You get a world to explore, the tools to reshape it, and nothing in the way. There is no survival
+              mode, no crafting and no mobs. What is here is meant to hold up when you actually play it.
+            </p>
+          </div>
+          <dl class="stats">
+            <div>
+              <dt>9</dt>
+              <dd>biomes, from meadow to snowcap</dd>
+            </div>
+            <div>
+              <dt>21</dt>
+              <dd>block types to build with</dd>
+            </div>
+            <div>
+              <dt>16×96×16</dt>
+              <dd>blocks per chunk, streamed as you move</dd>
+            </div>
+            <div>
+              <dt>0</dt>
+              <dd>image or audio files shipped</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- Screenshots -->
+      <section class="section section--alt" id="screenshots" aria-labelledby="screenshots-title">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="screenshots-title">Screenshots from the running game</h2>
+            <p id="screenshots-note">
+              Both images are captured from the prototype itself by <code>bun run shots</code> at 1600×900. Nothing is
+              mocked up or painted over.
+            </p>
+          </div>
+          <div class="shot-grid">
+            <figure class="shot" data-shot="in-game" data-title="In game">
+              <div class="shot-frame">
+                <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>Loamlight · in game</span></div>
+                <img
+                  class="shot-image"
+                  src="screenshots/in-game-1280.webp"
+                  srcset="
+                    screenshots/in-game-640.webp   640w,
+                    screenshots/in-game-960.webp   960w,
+                    screenshots/in-game-1280.webp 1280w,
+                    screenshots/in-game-1600.webp 1600w
+                  "
+                  sizes="(max-width: 899px) 92vw, 660px"
+                  width="1600"
+                  height="900"
+                  alt="The same in-game view at a larger size: snow in the foreground, a frozen lake with a strip of open water, pine trees along a sandy shore, green terraced hills and a rocky peak behind them."
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div class="shot-missing">
+                  <strong>Game screenshot not found</strong>
+                  <p>Run <code>bun run shots</code> in the repository, then rebuild the site.</p>
+                </div>
+              </div>
+              <figcaption>
+                The game chooses a spawn with water, trees and high ground in view, then faces you towards it. The same
+                seed always starts you in the same place.
+              </figcaption>
+              <button class="btn btn-small shot-zoom" type="button" data-full="screenshots/in-game-1600.webp">
+                View full size
+              </button>
+            </figure>
+            <figure class="shot" data-shot="main-menu" data-title="Main menu">
+              <div class="shot-frame">
+                <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>Loamlight · main menu</span></div>
+                <img
+                  class="shot-image"
+                  src="screenshots/main-menu-960.webp"
+                  srcset="
+                    screenshots/main-menu-640.webp   640w,
+                    screenshots/main-menu-960.webp   960w,
+                    screenshots/main-menu-1280.webp 1280w,
+                    screenshots/main-menu-1600.webp 1600w
+                  "
+                  sizes="(max-width: 899px) 92vw, 470px"
+                  width="1600"
+                  height="900"
+                  alt="The main menu: the Loamlight title, Play, Controls and Settings buttons and a world seed field, drawn over a live view of the world with pine trees, a lake and a mountain."
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div class="shot-missing">
+                  <strong>Game screenshot not found</strong>
+                  <p>Run <code>bun run shots</code> in the repository, then rebuild the site.</p>
+                </div>
+              </div>
+              <figcaption>
+                The title screen is drawn over the world itself, with the camera slowly orbiting the spawn point. The
+                seed field starts a new world.
+              </figcaption>
+              <button class="btn btn-small shot-zoom" type="button" data-full="screenshots/main-menu-1600.webp">
+                View full size
+              </button>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section class="section" id="features" aria-labelledby="features-title">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="features-title">What you can do</h2>
+            <p>Everything below is in the prototype today.</p>
+          </div>
+          <ul class="feature-grid">
+            <li class="feature">
+              <svg class="feature-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+                <rect x="2" y="11" width="12" height="3" fill="var(--soil)" />
+                <rect x="2" y="14" width="12" height="1" fill="var(--soil-deep)" />
+                <rect x="7" y="6" width="2" height="5" fill="var(--leaf-deep)" />
+                <rect x="4" y="4" width="3" height="2" fill="var(--leaf)" />
+                <rect x="3" y="3" width="2" height="1" fill="var(--leaf)" />
+                <rect x="9" y="3" width="3" height="2" fill="var(--leaf)" />
+                <rect x="11" y="2" width="2" height="1" fill="var(--leaf)" />
+              </svg>
+              <h3>Explore a seeded world</h3>
+              <p>Type your own seed on the title screen. The same seed always grows the same terrain, down to individual trees and caves.</p>
+            </li>
+            <li class="feature">
+              <svg class="feature-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+                <rect x="7" y="9" width="2" height="5" fill="var(--soil)" />
+                <rect x="4" y="3" width="8" height="6" fill="var(--leaf-deep)" />
+                <rect x="5" y="2" width="6" height="1" fill="var(--leaf-deep)" />
+                <rect x="5" y="3" width="3" height="2" fill="var(--leaf)" />
+                <rect x="3" y="5" width="1" height="2" fill="var(--leaf-deep)" />
+                <rect x="12" y="5" width="1" height="2" fill="var(--leaf-deep)" />
+              </svg>
+              <h3>Walk through nine biomes</h3>
+              <p>Meadow, forest, maple grove, pine taiga, desert, highlands and snowcaps, with shores and open water between them.</p>
+            </li>
+            <li class="feature">
+              <svg class="feature-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+                <rect x="2" y="10" width="12" height="4" fill="var(--brick)" />
+                <rect x="2" y="6" width="5" height="3" fill="var(--brick)" />
+                <rect x="8" y="6" width="6" height="3" fill="var(--brick)" />
+                <rect x="2" y="9" width="12" height="1" fill="var(--ink)" />
+                <rect x="7" y="6" width="1" height="3" fill="var(--ink)" />
+                <rect x="12" y="1" width="1" height="3" fill="var(--amber)" />
+                <rect x="11" y="2" width="3" height="1" fill="var(--amber)" />
+              </svg>
+              <h3>Dig and build</h3>
+              <p>Break and place blocks within a six-block reach. The block you are looking at is outlined, and you cannot build yourself into a wall.</p>
+            </li>
+            <li class="feature">
+              <svg class="feature-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+                <rect x="7" y="2" width="2" height="1" fill="var(--amber)" />
+                <rect x="6" y="3" width="1" height="1" fill="var(--amber)" />
+                <rect x="9" y="3" width="1" height="1" fill="var(--amber)" />
+                <rect x="5" y="4" width="1" height="1" fill="var(--amber)" />
+                <rect x="10" y="4" width="1" height="1" fill="var(--amber)" />
+                <rect x="7" y="6" width="2" height="1" fill="var(--amber-light)" />
+                <rect x="6" y="7" width="1" height="1" fill="var(--amber-light)" />
+                <rect x="9" y="7" width="1" height="1" fill="var(--amber-light)" />
+                <rect x="5" y="8" width="1" height="1" fill="var(--amber-light)" />
+                <rect x="10" y="8" width="1" height="1" fill="var(--amber-light)" />
+                <rect x="3" y="12" width="10" height="2" fill="var(--leaf-deep)" />
+              </svg>
+              <h3>Fly</h3>
+              <p>Press F or double-tap Space to leave the ground. Sprint on foot, swim across a lake, or hover above the treeline to survey your work.</p>
+            </li>
+            <li class="feature">
+              <svg class="feature-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+                <rect x="2" y="2" width="5" height="5" fill="var(--panel-3)" />
+                <rect x="9" y="2" width="5" height="5" fill="var(--amber)" />
+                <rect x="2" y="9" width="5" height="5" fill="var(--panel-3)" />
+                <rect x="9" y="9" width="5" height="5" fill="var(--line-bright)" />
+              </svg>
+              <h3>Watch the world arrive</h3>
+              <p>Terrain is generated in chunks around you, nearest first. Change the view distance and the world grows or shrinks to match.</p>
+            </li>
+            <li class="feature">
+              <svg class="feature-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+                <rect x="5" y="3" width="4" height="2" fill="var(--line-bright)" />
+                <rect x="2" y="5" width="12" height="8" fill="var(--line-bright)" />
+                <rect x="6" y="7" width="4" height="4" fill="var(--amber-light)" />
+                <rect x="7" y="8" width="2" height="2" fill="var(--ink)" />
+                <rect x="11" y="6" width="2" height="1" fill="var(--amber)" />
+              </svg>
+              <h3>Keep what you build</h3>
+              <p>Your edits are stored in the browser for each seed and are still there after a reload. Reset world puts everything back.</p>
+            </li>
+            <li class="feature">
+              <svg class="feature-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+                <rect x="2" y="4" width="12" height="1" fill="var(--muted)" />
+                <rect x="2" y="8" width="12" height="1" fill="var(--muted)" />
+                <rect x="2" y="12" width="12" height="1" fill="var(--muted)" />
+                <rect x="5" y="3" width="2" height="3" fill="var(--amber)" />
+                <rect x="10" y="7" width="2" height="3" fill="var(--amber)" />
+                <rect x="3" y="11" width="2" height="3" fill="var(--amber)" />
+              </svg>
+              <h3>Tune it</h3>
+              <p>View distance, mouse sensitivity, field of view, inverted Y, clouds and sound. Every change applies immediately and is remembered.</p>
+            </li>
+            <li class="feature">
+              <svg class="feature-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+                <rect x="5" y="2" width="5" height="2" fill="var(--text)" />
+                <rect x="3" y="4" width="10" height="2" fill="var(--text)" />
+                <rect x="2" y="9" width="3" height="1" fill="var(--water)" />
+                <rect x="6" y="10" width="4" height="1" fill="var(--water)" />
+                <rect x="11" y="9" width="3" height="1" fill="var(--water)" />
+                <rect x="2" y="12" width="4" height="1" fill="var(--water)" />
+                <rect x="7" y="13" width="4" height="1" fill="var(--water)" />
+                <rect x="12" y="12" width="2" height="1" fill="var(--water)" />
+              </svg>
+              <h3>Look around</h3>
+              <p>Distance fog that ends inside the loaded world, drifting block clouds, translucent water and an underwater tint when you dive.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Controls -->
+      <section class="section section--alt" id="controls" aria-labelledby="controls-title">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="controls-title">Controls</h2>
+            <p>The same list is in the game, under Controls on the title screen and in the pause menu.</p>
+          </div>
+          <dl class="controls">
+            <div class="control">
+              <dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt>
+              <dd>Move</dd>
+            </div>
+            <div class="control">
+              <dt><kbd>Mouse</kbd></dt>
+              <dd>Look around</dd>
+            </div>
+            <div class="control">
+              <dt><kbd>Space</kbd></dt>
+              <dd>Jump · swim up · fly up</dd>
+            </div>
+            <div class="control">
+              <dt><kbd>Space</kbd><kbd>Space</kbd> or <kbd>F</kbd></dt>
+              <dd>Toggle flight</dd>
+            </div>
+            <div class="control">
+              <dt><kbd>Shift</kbd></dt>
+              <dd>Sprint on foot · fly down</dd>
+            </div>
+            <div class="control">
+              <dt><kbd>Left click</kbd></dt>
+              <dd>Break the block you are looking at (hold to keep digging)</dd>
+            </div>
+            <div class="control">
+              <dt><kbd>Right click</kbd></dt>
+              <dd>Place the selected block</dd>
+            </div>
+            <div class="control">
+              <dt><kbd>Middle click</kbd></dt>
+              <dd>Pick the block you are looking at</dd>
+            </div>
+            <div class="control">
+              <dt><kbd>1</kbd>–<kbd>9</kbd> or <kbd>Wheel</kbd></dt>
+              <dd>Select a hotbar slot</dd>
+            </div>
+            <div class="control">
+              <dt><kbd>E</kbd></dt>
+              <dd>Open the block palette</dd>
+            </div>
+            <div class="control">
+              <dt><kbd>P</kbd></dt>
+              <dd>Save a screenshot</dd>
+            </div>
+            <div class="control">
+              <dt><kbd>F1</kbd><kbd>F3</kbd></dt>
+              <dd>Hide the HUD · performance readout</dd>
+            </div>
+            <div class="control">
+              <dt><kbd>Esc</kbd></dt>
+              <dd>Pause and release the mouse</dd>
+            </div>
+          </dl>
+          <p class="controls-note">
+            Loamlight needs a mouse and a keyboard. It has no touch controls yet.
+          </p>
+        </div>
+      </section>
+
+      <!-- Technical highlights -->
+      <section class="section" id="tech" aria-labelledby="tech-title">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="tech-title">How it works</h2>
+            <p>
+              A short tour for the curious. The game is a few thousand lines of TypeScript with two runtime
+              dependencies: three.js for rendering and a pixel font.
+            </p>
+          </div>
+          <ul class="tech-grid">
+            <li class="tech">
+              <h3>Terrain is a pure function</h3>
+              <p>
+                Height, biome and caves come from seeded simplex noise fields. A chunk can be generated in any order
+                and always comes out the same, which is what lets trees cross chunk borders and edits be stored as a
+                small diff.
+              </p>
+            </li>
+            <li class="tech">
+              <h3>Only visible faces are meshed</h3>
+              <p>
+                Each chunk becomes one opaque mesh and one water mesh. Faces between solid blocks are skipped, and
+                the remaining vertices carry ambient occlusion and a skylight estimate in a single byte.
+              </p>
+            </li>
+            <li class="tech">
+              <h3>Textures are code</h3>
+              <p>
+                All 26 block textures are painted pixel by pixel at start-up and uploaded as a texture array. The
+                hotbar icons are drawn from the same pixels, so the interface always matches the world.
+              </p>
+            </li>
+            <li class="tech">
+              <h3>Small on the wire</h3>
+              <p>
+                The whole game is about 158 kB of JavaScript gzipped. The page you are reading ships a couple of
+                kilobytes of script and no framework.
+              </p>
+            </li>
+          </ul>
+          <ol class="pipeline" aria-label="From a seed to the screen">
+            <li><strong>Seed</strong><span>a word, for example “loamlight”</span></li>
+            <li><strong>Noise fields</strong><span>continent, hills, ridges, climate</span></li>
+            <li><strong>Height and biome</strong><span>one value per column</span></li>
+            <li><strong>Blocks</strong><span>caves and trees fill each chunk</span></li>
+            <li><strong>Mesh</strong><span>visible faces, light, fog</span></li>
+            <li><strong>Screen</strong><span>one draw call per chunk</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Status -->
+      <section class="section section--alt" id="status" aria-labelledby="status-title">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="status-title">Where it stands</h2>
+            <p>Loamlight is a prototype, not a finished game. Here is what that means in practice.</p>
+          </div>
+          <div class="status-grid">
+            <div class="status-card">
+              <h3>In the prototype</h3>
+              <ul class="status-list">
+                <li>
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 13 2 9l1.4-1.4L6 10.2l6.6-6.6L14 5z" fill="var(--leaf)" /></svg>
+                  <span>Seeded terrain with nine biomes, trees, caves and water</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 13 2 9l1.4-1.4L6 10.2l6.6-6.6L14 5z" fill="var(--leaf)" /></svg>
+                  <span>Walking, sprinting, jumping, swimming and creative flight</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 13 2 9l1.4-1.4L6 10.2l6.6-6.6L14 5z" fill="var(--leaf)" /></svg>
+                  <span>Breaking and placing 21 block types, with edits saved in the browser</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 13 2 9l1.4-1.4L6 10.2l6.6-6.6L14 5z" fill="var(--leaf)" /></svg>
+                  <span>Title screen, pause menu, settings, block palette and HUD</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 13 2 9l1.4-1.4L6 10.2l6.6-6.6L14 5z" fill="var(--leaf)" /></svg>
+                  <span>A screenshot key, and a script that captures the two images above</span>
+                </li>
+              </ul>
+            </div>
+            <div class="status-card">
+              <h3>Not in the prototype</h3>
+              <ul class="status-list">
+                <li>
+                  <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="7" width="10" height="2" fill="var(--muted)" /></svg>
+                  <span>No survival mode, crafting, health or mobs</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="7" width="10" height="2" fill="var(--muted)" /></svg>
+                  <span>Water does not flow when you dig next to it</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="7" width="10" height="2" fill="var(--muted)" /></svg>
+                  <span>Lighting is an approximation, so deep overhangs can look too dark</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="7" width="10" height="2" fill="var(--muted)" /></svg>
+                  <span>Desktop only: there are no touch controls and no multiplayer</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="status-extra">
+            <div class="status-card">
+              <h3>Run it locally</h3>
+              <p>The game and this site live in the same repository.</p>
+              <pre><code>bun install
+bun run dev        # the game
+bun run site:dev   # this site</code></pre>
+            </div>
+            <div class="status-card">
+              <h3>Likely next steps</h3>
+              <ul class="status-list">
+                <li>
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 7h7V4l4 4-4 4v-3H3z" fill="var(--amber)" /></svg>
+                  <span>Greedy meshing and proper light propagation</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 7h7V4l4 4-4 4v-3H3z" fill="var(--amber)" /></svg>
+                  <span>Flowing water and break particles</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 7h7V4l4 4-4 4v-3H3z" fill="var(--amber)" /></svg>
+                  <span>Touch controls and world export</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Call to action -->
+      <section class="cta" aria-labelledby="cta-title">
+        <div class="container">
+          <div class="cta-panel">
+            <h2 id="cta-title">Ready to dig in?</h2>
+            <p>
+              The prototype runs in a desktop browser with WebGL 2. It needs no account and nothing to install, and it
+              is at its best with a mouse.
+            </p>
+            <div class="cta-actions">
+              <a class="btn btn-primary" href="play/">Play the prototype</a>
+              <a class="btn" href="https://github.com/OpenStaticFish/Minebench" rel="noopener">View the source</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-inner">
+          <div>
+            <a class="brand" href="#top">
+              <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+                <polygon points="32,6 60,20 32,34 4,20" fill="#7cc257" />
+                <polygon points="4,20 32,34 32,62 4,48" fill="#85583a" />
+                <polygon points="60,20 32,34 32,62 60,48" fill="#5f3f29" />
+                <polygon points="32,13 45,20 32,27 19,20" fill="#ffd27a" />
+              </svg>
+              Loamlight
+            </a>
+            <p class="footer-note">A small voxel sandbox prototype. Every texture, icon and sound is generated in code.</p>
+          </div>
+          <ul class="footer-links">
+            <li><a href="#features">Features</a></li>
+            <li><a href="#screenshots">Screenshots</a></li>
+            <li><a href="#controls">Controls</a></li>
+            <li><a href="#tech">How it works</a></li>
+            <li><a href="#status">Status</a></li>
+            <li><a href="play/">Play</a></li>
+          </ul>
+        </div>
+        <p class="footer-legal">
+          Loamlight is an original prototype and is not affiliated with, endorsed by, or connected to any other voxel
+          game. Built with Bun, Vite and three.js.
+        </p>
+      </div>
+    </footer>
+
+    <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title">
+      <div class="lightbox-bar">
+        <span id="lightbox-title">Screenshot</span>
+        <button class="btn btn-small" type="button" id="lightbox-close">Close</button>
+      </div>
+      <img id="lightbox-image" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" />
+    </dialog>
+  </body>
+</html>

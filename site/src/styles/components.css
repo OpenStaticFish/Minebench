@@ -1,0 +1,425 @@
+/* ---- buttons and labels -------------------------------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 20px 13px;
+  border: 2px solid var(--line);
+  background: var(--panel-2);
+  box-shadow: 0 4px 0 #070b18;
+  color: var(--text);
+  font: 600 19px/1.1 var(--font-display);
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  border-color: var(--line-bright);
+  background: var(--panel-3);
+  color: var(--text);
+}
+
+.btn:active {
+  box-shadow: 0 2px 0 #070b18;
+  transform: translateY(2px);
+}
+
+.btn-primary {
+  padding: 14px 22px 15px;
+  border-color: var(--amber-light);
+  background: var(--amber);
+  box-shadow: 0 5px 0 var(--amber-deep);
+  color: var(--amber-ink);
+  font-size: 22px;
+}
+
+.btn-primary:hover {
+  border-color: #fff0cf;
+  background: #ffc566;
+  color: var(--amber-ink);
+}
+
+.btn-primary:active {
+  box-shadow: 0 3px 0 var(--amber-deep);
+}
+
+.btn-small {
+  padding: 8px 14px 9px;
+  font-size: 16px;
+}
+
+.eyebrow {
+  color: var(--amber);
+  font: 600 14px/1.2 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tag {
+  display: inline-block;
+  padding: 4px 10px 5px;
+  border: 2px solid var(--line);
+  background: var(--panel-2);
+  color: var(--amber-light);
+  font: 600 14px/1 var(--font-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ---- hero decoration ----------------------------------------------------- */
+
+.cloud {
+  position: absolute;
+  fill: rgba(207, 233, 247, 0.1);
+  pointer-events: none;
+}
+
+.cloud--1 {
+  top: 9%;
+  right: 4%;
+  width: 300px;
+  animation: cloud-drift 90s linear infinite alternate;
+}
+
+.cloud--2 {
+  top: 26%;
+  left: -40px;
+  width: 220px;
+  fill: rgba(207, 233, 247, 0.07);
+  animation: cloud-drift 120s linear infinite alternate-reverse;
+}
+
+.cloud--3 {
+  bottom: 10%;
+  right: 34%;
+  width: 180px;
+  fill: rgba(207, 233, 247, 0.06);
+}
+
+@keyframes cloud-drift {
+  to {
+    transform: translateX(60px);
+  }
+}
+
+/* Grass, soil and stone in 4 px pixels: the game's terrain layers as a band. */
+.strata {
+  height: 44px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='44' shape-rendering='crispEdges'%3E%3Crect y='4' width='64' height='6' fill='%237cc257'/%3E%3Crect x='0' y='2' width='10' height='2' fill='%237cc257'/%3E%3Crect x='14' y='0' width='12' height='4' fill='%237cc257'/%3E%3Crect x='30' y='2' width='8' height='2' fill='%237cc257'/%3E%3Crect x='42' y='0' width='10' height='4' fill='%237cc257'/%3E%3Crect x='56' y='2' width='8' height='2' fill='%237cc257'/%3E%3Crect y='8' width='64' height='2' fill='%234c8738'/%3E%3Crect y='10' width='64' height='16' fill='%2385583a'/%3E%3Crect x='6' y='14' width='4' height='2' fill='%2369412a'/%3E%3Crect x='22' y='18' width='6' height='2' fill='%2369412a'/%3E%3Crect x='40' y='13' width='4' height='2' fill='%2369412a'/%3E%3Crect x='52' y='20' width='6' height='2' fill='%2369412a'/%3E%3Crect y='26' width='64' height='2' fill='%2369412a'/%3E%3Crect y='28' width='64' height='16' fill='%238b919a'/%3E%3Crect x='4' y='32' width='6' height='2' fill='%236f757e'/%3E%3Crect x='20' y='37' width='8' height='2' fill='%236f757e'/%3E%3Crect x='38' y='31' width='4' height='2' fill='%236f757e'/%3E%3Crect x='50' y='38' width='6' height='2' fill='%236f757e'/%3E%3C/svg%3E")
+    repeat-x left top / 64px 44px;
+}
+
+/* ---- screenshots --------------------------------------------------------- */
+
+.shot {
+  margin: 0;
+}
+
+.shot-frame {
+  border: 2px solid var(--line);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+/* A small title bar so a screenshot reads as a game window, not a stock photo. */
+.shot-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border-bottom: 2px solid var(--line);
+  background: var(--panel-2);
+  color: var(--muted);
+  font: 14px/1 var(--font-mono);
+}
+
+.shot-bar i {
+  width: 10px;
+  height: 10px;
+  background: var(--line-bright);
+}
+
+.shot-bar span {
+  margin-left: 6px;
+}
+
+.shot-image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--panel);
+  object-fit: cover;
+}
+
+/* Shown only when the image fails to load (see main.ts). */
+.shot-missing {
+  display: none;
+  aspect-ratio: 16 / 9;
+  place-content: center;
+  gap: 10px;
+  padding: 24px;
+  background: repeating-linear-gradient(45deg, var(--panel) 0 12px, var(--panel-2) 12px 24px);
+  color: var(--muted);
+  font-size: 15px;
+  text-align: center;
+}
+
+.shot-missing strong {
+  color: var(--text);
+  font: 600 20px/1.2 var(--font-display);
+}
+
+.shot.is-missing .shot-image,
+.shot.is-missing .shot-zoom {
+  display: none;
+}
+
+.shot.is-missing .shot-missing {
+  display: grid;
+}
+
+.shot figcaption {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* Needs JavaScript to do anything, so it is only offered when scripting is on. */
+.shot-zoom {
+  display: none;
+  margin-top: 10px;
+  padding: 6px 12px 7px;
+  font-size: 15px;
+}
+
+.js .shot-zoom {
+  display: inline-flex;
+}
+
+/* ---- stats and feature cards --------------------------------------------- */
+
+.stats div {
+  padding: 16px 18px 18px;
+  border: 2px solid var(--line);
+  background: var(--panel);
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.35);
+}
+
+.stats dt {
+  color: var(--amber-light);
+  font: 700 34px/1 var(--font-display);
+}
+
+.stats dd {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.feature,
+.tech {
+  padding: 20px 20px 22px;
+  border: 2px solid var(--line);
+  background: var(--panel);
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.35);
+}
+
+.feature-icon {
+  width: 40px;
+  height: 40px;
+}
+
+.feature h3,
+.tech h3 {
+  margin-top: 14px;
+}
+
+.feature p,
+.tech p {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+/* ---- controls ------------------------------------------------------------ */
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 10px 40px;
+  margin: 0;
+  padding: clamp(18px, 3vw, 28px);
+  border: 2px solid var(--line);
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.control {
+  display: grid;
+  grid-template-columns: 176px 1fr;
+  align-items: center;
+  gap: 14px;
+  min-height: 40px;
+}
+
+.control dt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.control dd {
+  margin: 0;
+}
+
+.controls-note {
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* ---- how it works -------------------------------------------------------- */
+
+.pipeline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 26px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: pipeline;
+}
+
+.pipeline li {
+  flex: 1 1 160px;
+  padding: 12px 14px 14px;
+  border: 2px solid var(--line);
+  background: var(--panel);
+  counter-increment: pipeline;
+}
+
+.pipeline li::before {
+  content: counter(pipeline);
+  display: block;
+  width: 22px;
+  height: 22px;
+  margin-bottom: 8px;
+  background: var(--amber);
+  color: var(--amber-ink);
+  font: 700 15px/22px var(--font-display);
+  text-align: center;
+}
+
+.pipeline strong {
+  display: block;
+  font: 600 18px/1.1 var(--font-display);
+}
+
+.pipeline span {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ---- status -------------------------------------------------------------- */
+
+.status-card {
+  padding: 22px 24px 24px;
+  border: 2px solid var(--line);
+  background: var(--panel);
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.35);
+}
+
+.status-card h3 {
+  margin-bottom: 14px;
+}
+
+.status-card > p {
+  margin-bottom: 14px;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.status-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 16px;
+}
+
+.status-list li {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  align-items: start;
+  gap: 10px;
+}
+
+.status-list svg {
+  width: 18px;
+  height: 18px;
+  margin-top: 4px;
+}
+
+/* ---- call to action ------------------------------------------------------ */
+
+.cta-panel {
+  display: grid;
+  justify-items: start;
+  gap: 20px;
+  padding: clamp(28px, 5vw, 52px);
+  border: 2px solid var(--amber);
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  box-shadow: var(--shadow);
+}
+
+.cta-panel p {
+  max-width: 62ch;
+  color: var(--muted);
+}
+
+.cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* ---- full-size screenshot dialog ----------------------------------------- */
+
+.lightbox {
+  max-width: min(1600px, 94vw);
+  max-height: 94vh;
+  padding: 0;
+  border: 2px solid var(--line-bright);
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+.lightbox::backdrop {
+  background: rgba(8, 12, 24, 0.86);
+}
+
+.lightbox-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 12px 10px 14px;
+  border-bottom: 2px solid var(--line);
+  background: var(--panel-2);
+  font: 600 16px/1 var(--font-display);
+  letter-spacing: 0.03em;
+}
+
+.lightbox img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+}

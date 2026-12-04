@@ -1,0 +1,43 @@
+:root {
+  color-scheme: dark;
+
+  /* Surfaces: the same ink navy the game uses for its menus. */
+  --ink: #0b1020;
+  --ink-2: #101830;
+  --panel: #18213a;
+  --panel-2: #222e52;
+  --panel-3: #2b3a66;
+  --line: #3d4f86;
+  --line-bright: #5f78c4;
+
+  /* Text */
+  --text: #f5eedc;
+  --muted: #aeb9d6;
+
+  /* Accent */
+  --amber: #ffb84a;
+  --amber-light: #ffd27a;
+  --amber-deep: #a8651a;
+  --amber-ink: #2a1a05;
+
+  /* Terrain palette, used by the decorative strata band and the pixel icons. */
+  --leaf: #7cc257;
+  --leaf-deep: #4c8738;
+  --soil: #85583a;
+  --soil-deep: #69412a;
+  --stone: #8b919a;
+  --stone-deep: #6f757e;
+  --sand: #e4d19d;
+  --water: #4aa8dc;
+  --brick: #b5553c;
+
+  --font-display: 'Pixelify Sans Variable', 'Trebuchet MS', system-ui, sans-serif;
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
+
+  --container: 1160px;
+  --gutter: clamp(18px, 4vw, 40px);
+  --section-space: clamp(56px, 8vw, 104px);
+  --shadow: 6px 6px 0 rgba(0, 0, 0, 0.4);
+  --header-height: 70px;
+}

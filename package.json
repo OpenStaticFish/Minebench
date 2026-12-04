@@ -1,12 +1,39 @@
 {
-  "name": "model-craft-test",
-  "module": "index.ts",
-  "type": "module",
+  "name": "loamlight",
+  "version": "0.1.0",
   "private": true,
-  "devDependencies": {
-    "@types/bun": "latest"
+  "type": "module",
+  "description": "Loamlight - a browser-based WebGL voxel sandbox prototype (creative-mode slice).",
+  "scripts": {
+    "dev": "bun --bun vite",
+    "start": "bun scripts/dev.ts",
+    "build": "bun --bun vite build",
+    "preview": "bun --bun vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.tools.json && tsc --noEmit -p site/tsconfig.json",
+    "test": "bun test",
+    "check": "bun run typecheck && bun run test && bun run build",
+    "shots": "bun scripts/capture.ts",
+    "smoke": "bun scripts/smoke.ts",
+    "site:assets": "bun scripts/site-assets.ts",
+    "site:dev": "bun run site:assets && bun --bun vite --config site/vite.config.ts",
+    "site:build": "bun run build && bun run site:assets && bun --bun vite build --config site/vite.config.ts",
+    "site:preview": "bun --bun vite preview --config site/vite.config.ts",
+    "site:review": "bun scripts/review-site.ts",
+    "site:check": "bun run typecheck && bun run site:build"
   },
-  "peerDependencies": {
-    "typescript": "^5"
+  "dependencies": {
+    "@fontsource-variable/pixelify-sans": "^5.3.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@jsquash/jpeg": "^1.6.0",
+    "@jsquash/png": "^3.1.1",
+    "@jsquash/resize": "^2.1.1",
+    "@jsquash/webp": "^1.5.0",
+    "@types/bun": "latest",
+    "@types/three": "^0.187.0",
+    "playwright": "1.65.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.1"
   }
 }
