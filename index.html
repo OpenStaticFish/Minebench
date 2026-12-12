@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#101d2c">
+    <meta name="description" content="Play Sunvale, a creative voxel sandbox for desktop browsers. Explore a mountain valley, fly above the pines and build with nine kinds of blocks.">
+    <title>Sunvale — A voxel sandbox in your browser</title>
+    <link rel="icon" href="/site/block.svg">
+    <link rel="stylesheet" href="/site/site.css">
+    <script type="module" src="/site/site.ts"></script>
+  </head>
+  <body id="top">
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="play" viewBox="0 0 16 16">
+        <path d="M2 1h3v1h2v1h2v2h2v1h2v1h1v2h-1v1h-2v1H9v2H7v1H5v1H2z"/>
+      </symbol>
+      <symbol id="camera" viewBox="0 0 20 16">
+        <path fill-rule="evenodd" d="M1 3h4V2h1V0h8v2h1v1h4v1h1v11h-1v1H1v-1H0V4h1zm6 2v1H6v1H5v4h1v1h1v1h6v-1h1v-1h1V7h-1V6h-1V5zm1 2h4v1h1v2h-1v1H8v-1H7V8h1zm8-2v2h2V5z"/>
+      </symbol>
+      <symbol id="monitor" viewBox="0 0 18 16">
+        <path fill-rule="evenodd" d="M1 0h16v1h1v11h-1v1h-6v1h3v2H4v-2h3v-1H1v-1H0V1h1zm1 2v8h14V2z"/>
+      </symbol>
+      <symbol id="next" viewBox="0 0 16 16">
+        <path d="M4 1h3v2h2v2h2v2h2v2h-2v2H9v2H7v2H4v-3h2v-2h2V6H6V4H4z"/>
+      </symbol>
+      <symbol id="expand" viewBox="0 0 16 16">
+        <path d="M0 0h6v2H2v4H0zm10 0h6v6h-2V2h-4zm4 10h2v6h-6v-2h4zm-14 0h2v4h4v2H0z"/>
+      </symbol>
+    </svg>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#top"><img src="/site/block.svg" alt="" width="42" height="44">Sunvale</a>
+        <button id="toggle" aria-expanded="false" aria-controls="nav" aria-label="Menu" hidden>
+          <svg aria-hidden="true" viewBox="0 0 20 16"><path d="M0 0h20v3H0zm0 6h20v3H0zm0 6h20v3H0z"/></svg>
+        </button>
+        <nav id="nav" aria-label="Main">
+          <a href="#features">Features</a>
+          <a href="#screenshots">Screenshots</a>
+          <a href="#controls">Controls</a>
+          <a href="#development">Dev notes</a>
+        </nav>
+        <a class="btn gold small" href="/play/"><svg aria-hidden="true"><use href="#play"/></svg>Play now</a>
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero" aria-label="Sunvale">
+        <div class="landscape">
+          <img data-shot="in-game" width="1600" height="900" fetchpriority="high" alt="The windmill above a sunlit river bend, seen from the starting ridge in Sunvale.">
+        </div>
+        <div class="wrap">
+          <h1>Sunvale<canvas id="logo" width="178" height="58" aria-hidden="true"></canvas></h1>
+          <p class="pitch">A voxel sandbox in your browser. Explore the valley, take flight, and build block by block.</p>
+          <div class="actions">
+            <a class="btn gold" href="/play/"><svg aria-hidden="true"><use href="#play"/></svg>Play in browser</a>
+            <a class="btn glass" href="#screenshots"><svg aria-hidden="true"><use href="#camera"/></svg>Screenshots</a>
+          </div>
+          <p class="platform"><svg aria-hidden="true"><use href="#monitor"/></svg>Desktop <span>·</span> Keyboard &amp; mouse</p>
+          <div class="switcher" role="group" aria-label="Valley views" hidden>
+            <button class="arrow prev" aria-label="Previous view"><svg aria-hidden="true"><use href="#next"/></svg></button>
+            <span class="count" aria-live="polite"></span>
+            <button class="arrow next" aria-label="Next view"><svg aria-hidden="true"><use href="#next"/></svg></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="paper section" id="features" aria-labelledby="world-title">
+        <div class="wrap">
+          <h2 class="ornament" id="world-title">Make the valley yours</h2>
+          <div class="features">
+            <article>
+              <img src="/site/grove.svg" alt="" width="150" height="120">
+              <h3>Follow the river</h3>
+              <p>Start on a grassy ridge. Trace sandy beaches past the mill, look for cave openings in the hills, or climb through the pines to the snow line.</p>
+            </article>
+            <article>
+              <img src="/site/wings.svg" alt="" width="150" height="120">
+              <h3>Take flight</h3>
+              <p>Walk, jump and swim with gravity on your side. Tap <kbd>F</kbd> to lift off in creative flight and scout your next build from above the treetops.</p>
+            </article>
+            <article>
+              <img src="/site/build.svg" alt="" width="150" height="120">
+              <h3>Build by hand</h3>
+              <p>Break a block and place another. Nine materials are always in reach, from cedar and granite to clay tiles. Try a footbridge across the bend.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="screenshots" class="night section" aria-labelledby="gallery-title">
+        <div class="wrap gallery">
+          <div>
+            <p class="tag"><svg aria-hidden="true"><use href="#camera"/></svg>Screenshots</p>
+            <h2 id="gallery-title">Around Sunvale</h2>
+            <p>See how the same river bend looks from the ridge, above the pines and down by the water.</p>
+            <div class="choices" role="group" aria-label="Choose a screenshot" hidden></div>
+          </div>
+          <div class="frames" aria-live="polite">
+            <figure data-title="The starting ridge">
+              <img data-shot="in-game" loading="lazy" width="1600" height="900" alt="First-person view from a grassy ledge facing the mill, with nine blocks in the hotbar.">
+            </figure>
+            <figure data-title="Above the trees">
+              <img data-shot="overlook" loading="lazy" width="1600" height="900" alt="Flying above the mill roof, looking down on the winding river and pine forest.">
+            </figure>
+            <figure data-title="Down by the water">
+              <img data-shot="riverbank" loading="lazy" width="1600" height="900" alt="Sand, terraced grassy slopes and exposed earth below the windmill at water level.">
+            </figure>
+            <figure data-title="Main menu">
+              <img data-shot="main-menu" loading="lazy" width="1600" height="900" alt="Sunvale title screen with Play, Settings and Controls over the valley.">
+            </figure>
+            <button class="arrow expand" aria-label="Enlarge screenshot" aria-haspopup="dialog" hidden>
+              <svg aria-hidden="true"><use href="#expand"/></svg>
+            </button>
+          </div>
+        </div>
+        <dialog aria-labelledby="photo-title">
+          <div class="viewer"></div>
+          <div class="tools">
+            <button class="arrow prev" aria-label="Previous screenshot"><svg aria-hidden="true"><use href="#next"/></svg></button>
+            <strong id="photo-title" aria-live="polite"></strong>
+            <button class="arrow next" aria-label="Next screenshot"><svg aria-hidden="true"><use href="#next"/></svg></button>
+            <form method="dialog"><button class="arrow close" aria-label="Close screenshot" autofocus>×</button></form>
+          </div>
+        </dialog>
+      </section>
+
+      <section class="paper section" id="controls" aria-labelledby="controls-title">
+        <div class="wrap">
+          <h2 class="ornament" id="controls-title">Controls</h2>
+          <p class="intro">Click Play to capture the mouse. Press <kbd>Esc</kbd> to release it.</p>
+          <div class="keymap">
+            <div>
+              <h3>Getting around</h3>
+              <dl>
+                <dt>Move</dt><dd><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></dd>
+                <dt>Look around</dt><dd><kbd>Mouse</kbd></dd>
+                <dt>Jump, swim up or fly up</dt><dd><kbd>Space</kbd></dd>
+                <dt>Toggle creative flight</dt><dd><kbd>F</kbd></dd>
+                <dt>Fly down</dt><dd><kbd>Shift</kbd></dd>
+              </dl>
+            </div>
+            <div>
+              <h3>Building &amp; tools</h3>
+              <dl>
+                <dt>Break block</dt><dd><kbd>Left click</kbd></dd>
+                <dt>Place block</dt><dd><kbd>Right click</kbd></dd>
+                <dt>Pick a block</dt><dd><kbd>1–9</kbd> or <kbd>Scroll</kbd></dd>
+                <dt>Capture screenshot</dt><dd><kbd>P</kbd></dd>
+                <dt>Pause &amp; settings</dt><dd><kbd>Esc</kbd></dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="development" class="section" aria-labelledby="dev-title">
+        <div class="wrap notes">
+          <article>
+            <p class="tag"><span class="light"></span>Playable prototype · v0.1.0</p>
+            <h2 id="dev-title">Dev notes</h2>
+            <p>Sunvale is a single-player creative prototype. You can leave the valley and come back to your builds in the same session. Reloading the page resets your blocks and settings.</p>
+            <p>Local saves are a next step. For now, press <kbd>P</kbd> to keep a picture of your work.</p>
+          </article>
+          <section aria-labelledby="tech-title">
+            <h3 id="tech-title">Under the terrain</h3>
+            <details open>
+              <summary>One seed, many landscapes</summary>
+              <p>Seed 427 shapes the procedural voxel terrain. Layered noise sets the hills and hollows, while elevation shifts the landscape from broadleaf groves to rocky mountains.</p>
+            </details>
+            <details>
+              <summary>Loading in chunks</summary>
+              <p>The world loads in 16 × 16 block columns, nearest first. Only exposed faces are drawn. Place a block on a seam and the neighboring chunk updates too.</p>
+            </details>
+            <details>
+              <summary>Rendering in your browser</summary>
+              <p>Three.js and WebGL 2 draw procedural clouds, pixel textures and glints on the water. In Settings, adjust mouse sensitivity or cut the view distance from eight chunks to three on slower machines.</p>
+            </details>
+          </section>
+        </div>
+      </section>
+      <section class="outro" aria-labelledby="play-title">
+        <img data-shot="overlook" alt="" loading="lazy" width="1600" height="900">
+        <h2 id="play-title">Meet you at the mill.</h2>
+        <p>Bring a desktop browser with WebGL 2, a keyboard and a mouse.</p>
+        <a class="btn gold" href="/play/"><svg aria-hidden="true"><use href="#play"/></svg>Play in browser</a>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap bar">
+        <a class="brand" href="#top"><img src="/site/block.svg" alt="" width="36" height="38">Sunvale</a>
+        <span>A creative voxel sandbox</span>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </footer>
+  </body>
+</html>

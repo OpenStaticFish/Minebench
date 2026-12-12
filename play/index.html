@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#162338">
+    <link rel="icon" href="/sprout.svg">
+    <title>Play Sunvale — Voxel Sandbox</title>
+  </head>
+  <body>
+    <canvas id="world" aria-label="Sunvale voxel world"></canvas>
+    <canvas id="hud" hidden aria-label="Game HUD"></canvas>
+    <main id="menu">
+      <section id="home" aria-label="Main menu">
+        <h1><canvas id="logo" aria-label="Sunvale">Sunvale</canvas></h1>
+        <div class="stack">
+          <button class="gold play"><span data-icon="play"></span>Play</button>
+          <button class="settings"><span data-icon="settings"></span>Settings</button>
+          <button class="controls"><span data-icon="controls"></span>Controls</button>
+        </div>
+      </section>
+      <footer><span>v0.1.0</span><span><i data-icon="leaf"></i><span id="seed"></span></span></footer>
+      <section class="panel" id="pause" hidden>
+        <h2>Paused</h2>
+        <div class="stack">
+          <button class="gold play"><span data-icon="play"></span>Resume</button>
+          <button class="settings"><span data-icon="settings"></span>Settings</button>
+          <button class="controls"><span data-icon="controls"></span>Controls</button>
+          <button id="return"><span data-icon="home"></span>Main menu</button>
+        </div>
+      </section>
+      <section class="panel" id="options" hidden>
+        <h2>Settings</h2>
+        <label for="distance">View distance <output for="distance"></output></label>
+        <input type="range" min="3" max="10" value="8" id="distance">
+        <label for="sensitivity">Mouse sensitivity <output for="sensitivity"></output></label>
+        <input type="range" min="20" max="200" value="100" step="5" id="sensitivity">
+        <button class="gold back"><span data-icon="back"></span>Back</button>
+      </section>
+      <section class="panel" id="help" hidden>
+        <h2>Controls</h2>
+        <dl>
+          <dt>Move</dt><dd>W A S D</dd>
+          <dt>Look</dt><dd>Mouse</dd>
+          <dt>Jump / Fly up</dt><dd>Space</dd>
+          <dt>Toggle flight</dt><dd>F</dd>
+          <dt>Fly down</dt><dd>Shift</dd>
+          <dt>Break / Place</dt><dd>Left / Right click</dd>
+          <dt>Select block</dt><dd>1–9 / Scroll</dd>
+          <dt>Screenshot</dt><dd>P</dd>
+          <dt>Pause</dt><dd>Esc</dd>
+        </dl>
+        <button class="gold back"><span data-icon="back"></span>Back</button>
+      </section>
+    </main>
+    <p id="status" role="status">Growing the valley…</p>
+    <script type="module" src="/index.ts"></script>
+  </body>
+</html>
