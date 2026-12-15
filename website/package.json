@@ -1,0 +1,23 @@
+{
+  "name": "lumenvale-site",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Marketing and information website for LUMENVALE, an original browser voxel sandbox prototype.",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "bun run typecheck && bun run sync-assets && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "check": "bun run typecheck && bun test",
+    "sync-assets": "bun run scripts/sync-assets.ts",
+    "screenshot": "bun run build && bun run scripts/screenshot.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "playwright-core": "^1.66.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4"
+  }
+}

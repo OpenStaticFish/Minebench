@@ -1,0 +1,1165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LUMENVALE — A pocket-sized voxel sandbox</title>
+    <meta
+      name="description"
+      content="LUMENVALE is a browser voxel sandbox prototype: a golden-hour valley of forests, beaches, highlands and caves that you can walk, fly through and reshape block by block."
+    />
+    <meta name="theme-color" content="#061619" />
+    <meta property="og:title" content="LUMENVALE — A pocket-sized voxel sandbox" />
+    <meta
+      property="og:description"
+      content="One seed grows a golden-hour valley. Walk it, fly over it, and reshape it block by block in your browser."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- ── Inline icon sprite ─────────────────────────────────────────────── -->
+    <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+      <symbol id="logo-mark" viewBox="0 0 64 64">
+        <rect width="64" height="64" rx="14" fill="#0b1c21" />
+        <g stroke="#0b1c21" stroke-width="2.2" stroke-linejoin="round">
+          <path d="M32 9 56 21 32 33 8 21Z" fill="#ffc66f" />
+          <path d="M8 21 32 33 32 56 8 44Z" fill="#35a79b" />
+          <path d="M32 33 56 21 56 44 32 56Z" fill="#17606a" />
+          <path d="M32 16 39 19.5 32 23 25 19.5Z" fill="#fff4cc" stroke="none" />
+        </g>
+      </symbol>
+      <symbol id="i-play" viewBox="0 0 20 20">
+        <path d="M6.5 4.2v11.6L16 10z" fill="currentColor" />
+      </symbol>
+      <symbol id="i-arrow" viewBox="0 0 20 20">
+        <path d="M3.5 10h12M10.5 4.8 15.7 10l-5.2 5.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="i-expand" viewBox="0 0 20 20">
+        <path d="M11.5 3.5h5v5M8.5 16.5h-5v-5M16.5 3.5 11 9M3.5 16.5 9 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 20 20">
+        <path d="M4.5 4.5l11 11M15.5 4.5l-11 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      </symbol>
+      <symbol id="i-terrain" viewBox="0 0 24 24">
+        <rect x="3" y="17" width="6" height="4" />
+        <rect x="9" y="13" width="6" height="8" />
+        <rect x="15" y="9" width="6" height="12" />
+        <rect x="16" y="3" width="4" height="4" />
+        <rect x="6" y="10" width="3" height="3" />
+      </symbol>
+      <symbol id="i-depth" viewBox="0 0 24 24">
+        <rect x="2" y="19" width="20" height="3" />
+        <rect x="5" y="15" width="5" height="4" />
+        <rect x="10" y="11" width="5" height="4" />
+        <rect x="13" y="6" width="3" height="5" />
+        <rect x="15" y="11" width="4" height="4" />
+        <rect x="18" y="15" width="3" height="4" />
+        <rect x="4" y="7" width="3" height="3" />
+      </symbol>
+      <symbol id="i-build" viewBox="0 0 24 24">
+        <rect x="10" y="2" width="4" height="4" />
+        <rect x="10" y="18" width="4" height="4" />
+        <rect x="2" y="10" width="4" height="4" />
+        <rect x="18" y="10" width="4" height="4" />
+        <rect x="8" y="8" width="8" height="8" />
+      </symbol>
+      <symbol id="i-fly" viewBox="0 0 24 24">
+        <rect x="11" y="3" width="3" height="14" />
+        <rect x="8" y="6" width="3" height="3" />
+        <rect x="14" y="6" width="3" height="3" />
+        <rect x="5" y="9" width="3" height="3" />
+        <rect x="17" y="9" width="3" height="3" />
+        <rect x="3" y="19" width="18" height="3" />
+      </symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="8" height="8" />
+        <rect x="11" y="2" width="2" height="4" />
+        <rect x="11" y="18" width="2" height="4" />
+        <rect x="2" y="11" width="4" height="2" />
+        <rect x="18" y="11" width="4" height="2" />
+      </symbol>
+      <symbol id="i-chunks" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="7" height="7" />
+        <rect x="14" y="3" width="7" height="7" />
+        <rect x="3" y="14" width="7" height="7" />
+        <rect x="14" y="14" width="7" height="7" />
+      </symbol>
+      <symbol id="i-camera" viewBox="0 0 24 24">
+        <rect x="3" y="7" width="18" height="3" />
+        <rect x="3" y="10" width="5" height="9" />
+        <rect x="16" y="10" width="5" height="9" />
+        <rect x="3" y="19" width="18" height="3" />
+        <rect x="9" y="11" width="6" height="6" />
+        <rect x="14" y="4" width="4" height="3" />
+      </symbol>
+    </svg>
+
+    <!-- ── Header ─────────────────────────────────────────────────────────── -->
+    <header class="site-header theme-dark" data-header>
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="LUMENVALE — back to top">
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo-mark" /></svg>
+          <span class="brand-word">LUMEN<span>VALE</span></span>
+        </a>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          data-nav-toggle
+        >
+          <span class="sr-only">Toggle navigation</span>
+          <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+
+        <nav id="primary-nav" class="site-nav" aria-label="Primary">
+          <ul class="nav-list">
+            <li><a href="#valley">The valley</a></li>
+            <li><a href="#gallery">Screenshots</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#controls">Controls</a></li>
+            <li><a href="#tech">Under the hood</a></li>
+            <li><a href="#status">Status</a></li>
+          </ul>
+          <a class="btn btn-primary btn-small nav-cta" href="./play/index.html" target="_blank" rel="noopener">
+            <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-play" /></svg>
+            Play prototype
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ── Hero ─────────────────────────────────────────────────────────── -->
+      <section class="hero theme-dark" aria-labelledby="hero-title">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="hero-pixels" aria-hidden="true">
+          <span class="px px--1"></span>
+          <span class="px px--2"></span>
+          <span class="px px--3"></span>
+          <span class="px px--4"></span>
+          <span class="px px--5"></span>
+          <span class="px px--6"></span>
+        </div>
+
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>Original voxel sandbox · Prototype 0.1.0</p>
+            <h1 id="hero-title">A pocket-sized voxel world, <span class="hl">yours to reshape.</span></h1>
+            <p class="hero-lead">
+              LUMENVALE is a creative sandbox that runs in a browser tab. One seed grows a golden-hour
+              valley of forests, beaches, highlands and caves — and every block is yours to break, place,
+              or fly past.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary btn-large" href="./play/index.html" target="_blank" rel="noopener">
+                <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-play" /></svg>
+                Play the prototype
+                <svg class="icon icon-end" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow" /></svg>
+              </a>
+              <a class="btn btn-ghost btn-large" href="#gallery">See the valley first</a>
+            </div>
+            <p class="hero-note">Opens the live prototype in a new tab. No install, no account.</p>
+            <ul class="hero-chips" aria-label="At a glance">
+              <li>Runs in your browser</li>
+              <li>Mouse + keyboard</li>
+              <li>Seed LUMEN-2026</li>
+            </ul>
+          </div>
+
+          <figure class="hero-figure">
+            <div class="hero-frame">
+              <span class="hero-badge"><span class="live-dot" aria-hidden="true"></span>Live capture · In-game</span>
+              <img
+                class="hero-img"
+                src="./screenshots/in-game.png"
+                width="1440"
+                height="900"
+                alt="In-game view from Frostpeak Highlands: a rocky summit overlooks green tree canopies, a turquoise bay, a sandy far shore and a low sun in a hazy golden sky, with the LUMENVALE hotbar and HUD overlaid."
+                fetchpriority="high"
+                decoding="async"
+              />
+              <span class="hero-coords">X 78 · Y 61 · Z −38 <span class="coords-sep">/</span> Frostpeak Highlands</span>
+            </div>
+            <figcaption class="hero-caption">
+              <span>Looking west from the default spawn, across the bay.</span>
+              <span class="hero-caption-spec">1440 × 900 · unedited capture</span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ── Stats strip ──────────────────────────────────────────────────── -->
+      <section class="stats-band theme-dark" aria-label="The prototype at a glance">
+        <dl class="container stats">
+          <div class="stat">
+            <dt>Blocks per chunk</dt>
+            <dd>16 × 96 × 16</dd>
+          </div>
+          <div class="stat">
+            <dt>Biomes from one seed</dt>
+            <dd>6</dd>
+          </div>
+          <div class="stat">
+            <dt>Chunks in the default view</dt>
+            <dd>137</dd>
+          </div>
+          <div class="stat">
+            <dt>Blocks on the hotbar</dt>
+            <dd>8</dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- ── Step divider: dark -> cream ──────────────────────────────────── -->
+      <div class="step-divider step-divider--to-cream" aria-hidden="true">
+        <svg viewBox="0 0 1440 56" preserveAspectRatio="none" focusable="false">
+          <path d="M0 56V40h144V32h120v-12h132v12h132V16h120v8h144v16h132V28h132V16h132v8h120v8h132v8h120v16z" />
+        </svg>
+      </div>
+
+      <!-- ── Pitch ────────────────────────────────────────────────────────── -->
+      <section class="section pitch theme-light" id="valley" aria-labelledby="valley-title">
+        <div class="container pitch-grid">
+          <div class="pitch-copy" data-reveal>
+            <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>The pitch</p>
+            <h2 class="section-title" id="valley-title">A small world with a <span class="underline-block">long horizon.</span></h2>
+            <p class="section-lead">
+              LUMENVALE is a compact creative-mode slice: a deterministic, chunked voxel world you can
+              explore on foot or in free flight, and edit block by block in real time. There are no
+              survival meters, no inventories to manage and no account to create.
+            </p>
+            <p>
+              What makes it interesting is how much valley comes out of so little. A seed and a handful
+              of noise fields produce a bay, a forested basin, a highland range with snow caps and a
+              cave network underneath. Break a block and the chunk remesh updates on the spot. Turn up
+              your view distance and more of the valley streams in.
+            </p>
+
+            <ol class="principles" role="list">
+              <li class="principle">
+                <span class="principle-num" aria-hidden="true">01</span>
+                <div>
+                  <h3>Grown, not painted</h3>
+                  <p>Hills, shoreline, woods and caves all come from noise and a seed. Nothing in the terrain is hand-placed.</p>
+                </div>
+              </li>
+              <li class="principle">
+                <span class="principle-num" aria-hidden="true">02</span>
+                <div>
+                  <h3>Edits are real</h3>
+                  <p>Breaking or placing a block changes world data first; affected chunks — borders included — rebuild from it.</p>
+                </div>
+              </li>
+              <li class="principle">
+                <span class="principle-num" aria-hidden="true">03</span>
+                <div>
+                  <h3>Paced for a browser tab</h3>
+                  <p>Chunks stream in as you move, only visible faces are drawn, and a view-distance dial lets you trade reach for pace.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <aside class="field-card theme-dark" aria-labelledby="field-card-title" data-reveal style="--reveal-delay: 90ms">
+            <header class="field-card-head">
+              <span class="field-tag">Field card</span>
+              <span class="field-coord">SEED 2026</span>
+            </header>
+            <h3 id="field-card-title">What one seed grows</h3>
+            <p class="field-intro">
+              Every column of the world resolves to one of six biomes, each with its own surface
+              material and tree cover.
+            </p>
+            <ul class="biome-list" role="list">
+              <li class="biome">
+                <span class="swatch swatch--meadow" aria-hidden="true"></span>
+                <div>
+                  <h4>Lumen Meadow</h4>
+                  <p>Open turf dotted with fern tufts and emberblooms.</p>
+                </div>
+              </li>
+              <li class="biome">
+                <span class="swatch swatch--woodland" aria-hidden="true"></span>
+                <div>
+                  <h4>Glowleaf Woodland</h4>
+                  <p>Dense broadleaf canopies with the occasional highland pine.</p>
+                </div>
+              </li>
+              <li class="biome">
+                <span class="swatch swatch--highlands" aria-hidden="true"></span>
+                <div>
+                  <h4>Frostpeak Highlands</h4>
+                  <p>Slate cliffs, pines below the tree line and snow above it.</p>
+                </div>
+              </li>
+              <li class="biome">
+                <span class="swatch swatch--dunes" aria-hidden="true"></span>
+                <div>
+                  <h4>Amber Dunes</h4>
+                  <p>Warm sand where the climate runs dry and hot.</p>
+                </div>
+              </li>
+              <li class="biome">
+                <span class="swatch swatch--water" aria-hidden="true"></span>
+                <div>
+                  <h4>Pearl Shore &amp; Tidewater</h4>
+                  <p>Sandy beaches, then shallows and a bay that catches the low sun.</p>
+                </div>
+              </li>
+            </ul>
+            <footer class="field-card-foot">
+              <span class="field-foot-label">Also underground</span>
+              <span>Noise-carved tunnels, hilltop pockets and rare Sunstone flecks.</span>
+            </footer>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ── Gallery ──────────────────────────────────────────────────────── -->
+      <section class="section gallery theme-dark" id="gallery" aria-labelledby="gallery-title">
+        <div class="container">
+          <div class="section-head section-head--split" data-reveal>
+            <div>
+              <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>Screenshots</p>
+              <h2 class="section-title" id="gallery-title">Postcards from the valley.</h2>
+            </div>
+            <p class="section-lead">
+              Two frames captured straight from the running prototype at 1440 × 900. No compositing, no
+              painted backdrops — pick either image to open it full size.
+            </p>
+          </div>
+
+          <figure class="shot shot--feature" data-reveal>
+            <a
+              class="shot-frame"
+              href="./screenshots/in-game.png"
+              target="_blank"
+              rel="noopener"
+              data-lightbox
+              data-title="In-game — Frostpeak Highlands"
+              data-caption="The default spawn at 1440 × 900. Stone terraces and pine canopy frame the bay while the HUD keeps the hotbar, mode and coordinates in view."
+              aria-label="Open the in-game screenshot at full size"
+            >
+              <img
+                src="./screenshots/in-game.png"
+                width="1440"
+                height="900"
+                alt="In-game screenshot: player at the Frostpeak Highlands summit looking across a forested valley, a bay with a sandy far shore and a low golden sun, with the hotbar, mode pill and coordinates on screen."
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="shot-hint" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 20 20"><use href="#i-expand" /></svg>
+                Expand
+              </span>
+            </a>
+            <figcaption class="shot-caption">
+              <div class="shot-heading">
+                <span class="shot-index" aria-hidden="true">01</span>
+                <div>
+                  <h3>Frostpeak Highlands</h3>
+                  <p class="shot-kicker">In-game · default spawn</p>
+                </div>
+              </div>
+              <p class="shot-text">
+                The opening view looks west over the bay: meadow canopy below, a sand shore and far ridge
+                across the water, snow-capped peaks behind you, and a low sun in a hazy sky. Everything
+                in frame is drawn live by the prototype.
+              </p>
+              <ul class="tag-list" aria-label="Details visible in this frame">
+                <li>Creative HUD</li>
+                <li>Custom water shader</li>
+                <li>Instanced clouds</li>
+              </ul>
+            </figcaption>
+          </figure>
+
+          <div class="gallery-row">
+            <figure class="shot shot--menu" data-reveal>
+              <a
+                class="shot-frame"
+                href="./screenshots/main-menu.png"
+                target="_blank"
+                rel="noopener"
+                data-lightbox
+                data-title="Main menu — Enter World"
+                data-caption="The title screen sits over the same live valley: a slow elevated drift above the forest canopy, with the menu panel on the left and a world snapshot card on the right."
+                aria-label="Open the main menu screenshot at full size"
+              >
+                <img
+                  src="./screenshots/main-menu.png"
+                  width="1440"
+                  height="900"
+                  alt="LUMENVALE main menu: the game logo and an amber Enter World button sit on an ink-teal panel over a hazy golden-hour forest canopy and sunlit voxel clouds; a world snapshot card lists seed LUMEN-2026 and spawn Frostpeak Highlands."
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="shot-hint" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 20 20"><use href="#i-expand" /></svg>
+                  Expand
+                </span>
+              </a>
+              <figcaption class="shot-caption shot-caption--stack">
+                <div class="shot-heading">
+                  <span class="shot-index" aria-hidden="true">02</span>
+                  <div>
+                    <h3>Title screen</h3>
+                    <p class="shot-kicker">Main menu · live backdrop</p>
+                  </div>
+                </div>
+                <p class="shot-text">
+                  The menu drifts slowly above the treetops of the same seeded world you are about to
+                  enter. Help and settings live one click away; the panel on the right reads out the
+                  seed, spawn and mode.
+                </p>
+              </figcaption>
+            </figure>
+
+            <aside class="capture-notes theme-dark" aria-labelledby="capture-notes-title" data-reveal style="--reveal-delay: 90ms">
+              <p class="eyebrow eyebrow--small"><span class="eyebrow-mark" aria-hidden="true"></span>Capture notes</p>
+              <h3 id="capture-notes-title">Real frames, not mockups.</h3>
+              <p>
+                Both images are written by <code>bun run screenshot</code>: a real Chrome session opens
+                the prototype, waits for terrain streaming to finish and saves the frames to
+                <code>screenshots/</code>.
+              </p>
+              <dl class="capture-stats">
+                <div>
+                  <dt>Menu frame</dt>
+                  <dd>137 chunks · 105 draw calls · 140,526 triangles</dd>
+                </div>
+                <div>
+                  <dt>In-game frame</dt>
+                  <dd>141 chunks · 135 draw calls · 181,824 triangles · 0 edits</dd>
+                </div>
+                <div>
+                  <dt>Capture setup</dt>
+                  <dd>Chrome at 1440 × 900, default 6-chunk view distance, software WebGL</dd>
+                </div>
+              </dl>
+              <p class="capture-foot">
+                Counts are read from the live scene at capture time. On a GPU machine the same scene
+                renders at a far higher frame rate.
+              </p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Features ─────────────────────────────────────────────────────── -->
+      <section class="section features theme-light" id="features" aria-labelledby="features-title">
+        <div class="container">
+          <div class="section-head section-head--split" data-reveal>
+            <div>
+              <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>What you can do</p>
+              <h2 class="section-title" id="features-title">Built to wander.<br />Made to change.</h2>
+            </div>
+            <p class="section-lead">
+              Everything below is in the prototype right now — not a roadmap. Walk in, pick a direction,
+              and see where the seed takes you.
+            </p>
+          </div>
+
+          <div class="feature-grid">
+            <article class="feature-card feature-card--mint feature-card--wide" data-reveal>
+              <div class="feature-top">
+                <span class="feature-icon" aria-hidden="true"><svg class="pixel-icon" viewBox="0 0 24 24"><use href="#i-terrain" /></svg></span>
+                <span class="feature-num" aria-hidden="true">01</span>
+              </div>
+              <h3>Grown from a single seed</h3>
+              <p>
+                Seed 2026 lays out continents, rolling hills and a ridged mountain range, then bands them
+                with temperature and moisture to produce six biomes — from Lumen Meadow and Glowleaf
+                Woodland to Frostpeak Highlands, Amber Dunes, Pearl Shore and Tidewater. Walk far enough
+                in any direction and the terrain keeps going, the same way every time.
+              </p>
+              <ul class="tag-list" aria-label="Biomes in the prototype">
+                <li>Meadow</li>
+                <li>Woodland</li>
+                <li>Highlands</li>
+                <li>Dunes</li>
+                <li>Shore</li>
+                <li>Tidewater</li>
+              </ul>
+            </article>
+
+            <article class="feature-card feature-card--amber" data-reveal style="--reveal-delay: 80ms">
+              <div class="feature-top">
+                <span class="feature-icon" aria-hidden="true"><svg class="pixel-icon" viewBox="0 0 24 24"><use href="#i-depth" /></svg></span>
+                <span class="feature-num" aria-hidden="true">02</span>
+              </div>
+              <h3>A valley with depth</h3>
+              <p>
+                Broadleaf trees and conical pines crown the woods, with bare rock above the highland
+                tree line. Sandy beaches ring the bay, snow caps the eastern range, and intersecting 3D
+                noise carves tunnels and hollow pockets through the stone. Deep underground, rare
+                Sunstone flecks glow in the rock.
+              </p>
+              <ul class="tag-list" aria-label="Terrain features">
+                <li>Trees &amp; flowers</li>
+                <li>Beaches</li>
+                <li>Snow line</li>
+                <li>Caves</li>
+              </ul>
+            </article>
+
+            <article class="feature-card" data-reveal>
+              <div class="feature-top">
+                <span class="feature-icon" aria-hidden="true"><svg class="pixel-icon" viewBox="0 0 24 24"><use href="#i-build" /></svg></span>
+                <span class="feature-num" aria-hidden="true">03</span>
+              </div>
+              <h3>Break it. Build it.</h3>
+              <p>
+                A voxel-precise raycast from the crosshair picks the block you are looking at. Left-click
+                breaks it, right-click places the selected block against the face you are aiming at —
+                across water too. Edited chunks remesh immediately, and the prototype refuses to place a
+                block inside your own body.
+              </p>
+              <ul class="tag-list" aria-label="Editing facts">
+                <li>8 hotbar blocks</li>
+                <li>Hold to repeat</li>
+                <li>Plants pop off</li>
+              </ul>
+            </article>
+
+            <article class="feature-card" data-reveal style="--reveal-delay: 70ms">
+              <div class="feature-top">
+                <span class="feature-icon feature-icon--mint" aria-hidden="true"><svg class="pixel-icon" viewBox="0 0 24 24"><use href="#i-fly" /></svg></span>
+                <span class="feature-num" aria-hidden="true">04</span>
+              </div>
+              <h3>Walk, swim, then fly</h3>
+              <p>
+                On foot you get gravity, jumping, sprinting and real collision against every block, plus
+                wading and swimming in the bay. Double-tap Space — or press F — and gravity lets go: hold
+                Space to rise, Shift or Ctrl to sink. The HUD pill switches to FLYING so you always know
+                which mode you are in.
+              </p>
+              <ul class="tag-list" aria-label="Movement facts">
+                <li>Gravity + jump</li>
+                <li>Double-tap flight</li>
+                <li>Collision</li>
+              </ul>
+            </article>
+
+            <article class="feature-card feature-card--dark theme-dark" data-reveal style="--reveal-delay: 140ms">
+              <div class="feature-top">
+                <span class="feature-icon" aria-hidden="true"><svg class="pixel-icon" viewBox="0 0 24 24"><use href="#i-sun" /></svg></span>
+                <span class="feature-num" aria-hidden="true">05</span>
+              </div>
+              <h3>Golden hour, rendered</h3>
+              <p>
+                A procedural sky dome paints the low sun and warm horizon haze while chunky cream clouds
+                drift overhead. The bay is a custom shader: soft swells, a sun lane on the water,
+                distance-faded ripples and fog that matches the horizon. Turn the camera and the valley
+                reads in layers.
+              </p>
+              <ul class="tag-list" aria-label="Atmosphere facts">
+                <li>Sky dome + low sun</li>
+                <li>Instanced clouds</li>
+                <li>Water shader</li>
+              </ul>
+            </article>
+
+            <article class="feature-card feature-card--wide" data-reveal>
+              <div class="feature-top">
+                <span class="feature-icon" aria-hidden="true"><svg class="pixel-icon" viewBox="0 0 24 24"><use href="#i-chunks" /></svg></span>
+                <span class="feature-num" aria-hidden="true">06</span>
+              </div>
+              <h3>Chunked streaming, with a dial</h3>
+              <p>
+                The world is built from 16 × 96 × 16 chunks, generated and meshed nearest-first as you
+                move. The view-distance slider runs from 3 to 8 chunks and reshapes both the streaming
+                radius and the fog line. Mouse sensitivity, field of view and sound apply immediately —
+                even while paused — and are remembered in local storage for your next visit.
+              </p>
+              <ul class="tag-list" aria-label="Settings facts">
+                <li>View distance 3–8</li>
+                <li>Sensitivity + FOV</li>
+                <li>Saved locally</li>
+              </ul>
+            </article>
+
+            <article class="feature-card feature-card--amber" data-reveal style="--reveal-delay: 80ms">
+              <div class="feature-top">
+                <span class="feature-icon" aria-hidden="true"><svg class="pixel-icon" viewBox="0 0 24 24"><use href="#i-camera" /></svg></span>
+                <span class="feature-num" aria-hidden="true">07</span>
+              </div>
+              <h3>Press P for a postcard</h3>
+              <p>
+                Tap P — or use the Capture button in the HUD — and the current frame is encoded to PNG
+                and downloaded with a timestamp. That shortcut is how the screenshots on this page were
+                taken in the first place.
+              </p>
+              <ul class="tag-list" aria-label="Capture facts">
+                <li>P</li>
+                <li>Timestamped PNG</li>
+                <li>No watermark</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Controls ─────────────────────────────────────────────────────── -->
+      <section class="section controls theme-sand" id="controls" aria-labelledby="controls-title">
+        <div class="container">
+          <div class="section-head section-head--split" data-reveal>
+            <div>
+              <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>Field guide</p>
+              <h2 class="section-title" id="controls-title">Pick it up in thirty seconds.</h2>
+            </div>
+            <p class="section-lead">
+              Built for a desktop keyboard and mouse. Click the game view once to capture the pointer —
+              Esc always lets it go and opens the pause menu. The same guide is inside the game.
+            </p>
+          </div>
+
+          <div class="controls-grid">
+            <div class="controller theme-dark" data-reveal>
+              <div class="controller-top">
+                <span class="controller-label">Field controller</span>
+                <span class="controller-meta">Desktop · v0.1</span>
+              </div>
+
+              <div class="keyboard" aria-hidden="true">
+                <div class="key-row key-row--numbers">
+                  <span class="key key--mint">1</span>
+                  <span class="key key--mint">2</span>
+                  <span class="key key--mint">3</span>
+                  <span class="key key--mint">4</span>
+                  <span class="key key--mint">5</span>
+                  <span class="key key--mint">6</span>
+                  <span class="key key--mint">7</span>
+                  <span class="key key--mint">8</span>
+                  <span class="key-spacer"></span>
+                  <span class="key key--amber">P</span>
+                </div>
+                <div class="key-row">
+                  <span class="key key--amber">W</span>
+                  <span class="key key--amber">A</span>
+                  <span class="key key--amber">S</span>
+                  <span class="key key--amber">D</span>
+                  <span class="key-spacer"></span>
+                  <span class="key key--wide key--space">SPACE <small>×2 fly</small></span>
+                  <span class="key">F</span>
+                </div>
+                <div class="key-row">
+                  <span class="key key--wide key--shift">SHIFT <small>sprint / down</small></span>
+                  <span class="key">ESC</span>
+                  <span class="key key--ghost">H</span>
+                  <span class="key key--ghost">ENTER</span>
+                </div>
+              </div>
+
+              <div class="mouse" aria-hidden="true">
+                <div class="mouse-body">
+                  <span class="mouse-btn mouse-btn--left">LMB<small>break</small></span>
+                  <span class="mouse-wheel"></span>
+                  <span class="mouse-btn mouse-btn--right">RMB<small>place</small></span>
+                </div>
+                <div class="mouse-caption">
+                  <span><i class="legend-dot legend-dot--amber"></i>Move + build</span>
+                  <span><i class="legend-dot legend-dot--mint"></i>Hotbar</span>
+                  <span><i class="legend-dot legend-dot--cream"></i>Menus</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="control-groups" data-reveal style="--reveal-delay: 90ms">
+              <section class="control-group" aria-labelledby="controls-move">
+                <h3 id="controls-move">Move &amp; explore</h3>
+                <dl class="key-list">
+                  <div>
+                    <dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> <span class="key-or">or arrows</span></dt>
+                    <dd>Walk or fly horizontally</dd>
+                  </div>
+                  <div>
+                    <dt><kbd>Mouse</kbd></dt>
+                    <dd>Look around — click the view once to capture the pointer</dd>
+                  </div>
+                  <div>
+                    <dt><kbd>Space</kbd></dt>
+                    <dd>Jump on foot, swim up in water, rise while flying</dd>
+                  </div>
+                  <div>
+                    <dt><kbd>Space</kbd><kbd>Space</kbd> <span class="key-or">or</span> <kbd>F</kbd></dt>
+                    <dd>Toggle creative flight on or off</dd>
+                  </div>
+                  <div>
+                    <dt><kbd>Shift</kbd> <span class="key-or">or</span> <kbd>Ctrl</kbd></dt>
+                    <dd>Sprint on foot; descend while flying</dd>
+                  </div>
+                </dl>
+              </section>
+
+              <section class="control-group" aria-labelledby="controls-build">
+                <h3 id="controls-build">Shape the world</h3>
+                <dl class="key-list">
+                  <div>
+                    <dt><kbd>LMB</kbd></dt>
+                    <dd>Break the highlighted block — hold to keep going</dd>
+                  </div>
+                  <div>
+                    <dt><kbd>RMB</kbd></dt>
+                    <dd>Place the selected block against a face — hold to repeat</dd>
+                  </div>
+                  <div>
+                    <dt><kbd>1</kbd>–<kbd>8</kbd> <span class="key-or">or</span> <kbd>Wheel</kbd></dt>
+                    <dd>Pick a block from the hotbar</dd>
+                  </div>
+                  <div>
+                    <dt><kbd>P</kbd></dt>
+                    <dd>Save a PNG of the current frame</dd>
+                  </div>
+                </dl>
+              </section>
+
+              <section class="control-group" aria-labelledby="controls-menu">
+                <h3 id="controls-menu">Menus &amp; pause</h3>
+                <dl class="key-list">
+                  <div>
+                    <dt><kbd>Esc</kbd></dt>
+                    <dd>Pause, release the mouse and open the menu — press again to resume</dd>
+                  </div>
+                  <div>
+                    <dt><kbd>Enter</kbd> <span class="key-or">on title screen</span></dt>
+                    <dd>Enter the world</dd>
+                  </div>
+                  <div>
+                    <dt><kbd>H</kbd> <span class="key-or">on title screen</span></dt>
+                    <dd>Open the in-game How to Play guide</dd>
+                  </div>
+                </dl>
+              </section>
+
+              <p class="field-tip">
+                <strong>Good to know:</strong> water is transparent to the build ray, Deepstone at the
+                bottom of the world cannot be broken, and holding Shift while flying lets you drop in a
+                hurry without switching back to gravity.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Technical highlights ─────────────────────────────────────────── -->
+      <section class="section tech theme-dark" id="tech" aria-labelledby="tech-title">
+        <div class="container">
+          <div class="section-head section-head--split" data-reveal>
+            <div>
+              <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>Under the hood</p>
+              <h2 class="section-title" id="tech-title">A small engine with honest parts.</h2>
+            </div>
+            <p class="section-lead">
+              You do not need to know how it works to play, but the prototype is built to be readable.
+              A few deliberate decisions do most of the heavy lifting.
+            </p>
+          </div>
+
+          <ol class="pipeline" aria-label="From seed to screen" data-reveal>
+            <li class="pipeline-step">
+              <span class="pipeline-num">01</span>
+              <span class="pipeline-name">Seed 2026</span>
+            </li>
+            <li class="pipeline-arrow" aria-hidden="true">→</li>
+            <li class="pipeline-step">
+              <span class="pipeline-num">02</span>
+              <span class="pipeline-name">Noise fields</span>
+            </li>
+            <li class="pipeline-arrow" aria-hidden="true">→</li>
+            <li class="pipeline-step">
+              <span class="pipeline-num">03</span>
+              <span class="pipeline-name">16×96×16 chunks</span>
+            </li>
+            <li class="pipeline-arrow" aria-hidden="true">→</li>
+            <li class="pipeline-step">
+              <span class="pipeline-num">04</span>
+              <span class="pipeline-name">Visible-face mesher</span>
+            </li>
+            <li class="pipeline-arrow" aria-hidden="true">→</li>
+            <li class="pipeline-step">
+              <span class="pipeline-num">05</span>
+              <span class="pipeline-name">Three.js scene</span>
+            </li>
+          </ol>
+
+          <div class="tech-grid">
+            <article class="tech-note" data-reveal>
+              <span class="tech-tag">T-01</span>
+              <h3>Chunked, not monolithic</h3>
+              <p>
+                The world is an unbounded grid of 16 × 96 × 16 chunks. A circular set around the camera
+                is generated and meshed nearest-first under a small per-frame time budget, then distant
+                chunks are released with hysteresis so pacing back and forth does not thrash. Player
+                edits live in an overlay map, so they survive a chunk being unloaded and regenerated.
+              </p>
+            </article>
+
+            <article class="tech-note" data-reveal style="--reveal-delay: 70ms">
+              <span class="tech-tag">T-02</span>
+              <h3>Only visible faces exist</h3>
+              <p>
+                Each chunk compiles into at most three merged geometry streams: opaque terrain,
+                alpha-tested plants and water. Buried faces are skipped, directional shading and four
+                ambient-occlusion levels are baked into vertex colours, and plants are just crossed
+                quads. Breaking a block rebuilds that chunk and any neighbour whose edge it touches.
+              </p>
+            </article>
+
+            <article class="tech-note" data-reveal>
+              <span class="tech-tag">T-03</span>
+              <h3>Deterministic by construction</h3>
+              <p>
+                Integer hashes and gradient noise — plain, fractal and ridged — drive continents, hills,
+                climate bands, caves, tree placement and ground cover. Chunks do not depend on load
+                order: canopies that straddle a border are re-stamped from a cell margin, so the same
+                seed always produces the same valley, edge to edge.
+              </p>
+            </article>
+
+            <article class="tech-note" data-reveal style="--reveal-delay: 70ms">
+              <span class="tech-tag">T-04</span>
+              <h3>No physics engine</h3>
+              <p>
+                Movement is one player-sized bounding box collided against voxel cells, with gravity,
+                jumping, swimming and a separate flight mode. Block selection uses an Amanatides–Woo DDA
+                ray through the voxel grid instead of triangle raycasts: it is exact against world data
+                and gives the face normal used for placement.
+              </p>
+            </article>
+
+            <article class="tech-note" data-reveal>
+              <span class="tech-tag">T-05</span>
+              <h3>Rendering with restraint</h3>
+              <p>
+                Three.js handles the WebGL scene: Lambert-shaded chunks sampling one procedural texture
+                atlas, a custom sky dome, instanced voxel clouds, a world-space water shader with swells
+                and a sun lane, ACES tone mapping and fog whose range follows the view distance. The
+                geometry budget stays modest: at the default view, the in-game capture is about 182k
+                triangles across 135 draw calls.
+              </p>
+            </article>
+
+            <article class="tech-note" data-reveal style="--reveal-delay: 70ms">
+              <span class="tech-tag">T-06</span>
+              <h3>A deliberately small stack</h3>
+              <p>
+                TypeScript in strict mode, Three.js for WebGL, Vite for the dev server and static build,
+                and Bun for installing, scripting and the test runner. No backend, no UI framework, no
+                asset downloads at runtime: textures are painted to canvases at boot, sounds are
+                synthesised with Web Audio, and fonts are bundled locally.
+              </p>
+              <ul class="tag-list tag-list--tech" aria-label="Stack and verification">
+                <li>TypeScript 7</li>
+                <li>Three.js r187</li>
+                <li>Vite 8</li>
+                <li>Bun 1.4</li>
+                <li>46 unit tests</li>
+              </ul>
+            </article>
+          </div>
+
+          <p class="measured" data-reveal>
+            <span class="measured-label">Measured at capture</span>
+            <span>1440 × 900 · software WebGL · default 6-chunk view · in-game frame: 141 chunks, 135 draw calls, 181,824 triangles · JS bundle 158 kB gzip</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- ── Development status ───────────────────────────────────────────── -->
+      <section class="section status theme-light" id="status" aria-labelledby="status-title">
+        <div class="container">
+          <div class="section-head section-head--split" data-reveal>
+            <div>
+              <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>Development status · v0.1.0</p>
+              <h2 class="section-title" id="status-title">A playable prototype, warts and all.</h2>
+            </div>
+            <div>
+              <p class="section-lead">
+                LUMENVALE is an early creative-mode prototype, not a finished commercial game. The core
+                loop — explore, fly, break, place, capture — is complete and tested. Here is an honest
+                snapshot of what is in and what is not.
+              </p>
+              <p class="status-badge-row">
+                <span class="status-badge"><span class="live-dot" aria-hidden="true"></span>Playable prototype</span>
+                <span class="status-badge status-badge--plain">Creative slice 0.1.0</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="status-board">
+            <article class="status-card status-card--done" data-reveal>
+              <header class="status-card-head">
+                <span class="status-dot status-dot--mint" aria-hidden="true"></span>
+                <h3>Working today</h3>
+                <span class="status-count">8</span>
+              </header>
+              <ul class="status-list status-list--check" role="list">
+                <li>Deterministic seeded terrain with six biomes, trees, beaches, hills, mountains, snow, caves and water</li>
+                <li>Chunked streaming with a 3–8 chunk view distance and fog tied to range</li>
+                <li>Gravity, jumping, sprinting, swimming and toggleable creative flight</li>
+                <li>Block breaking and placing with an 8-block hotbar, raycast targeting and a self-placement guard</li>
+                <li>Pointer-lock mouse look, pause / resume / quit, Help and Settings dialogs</li>
+                <li>Procedural sky, low sun, instanced voxel clouds and a custom water shader</li>
+                <li>Live sensitivity, field-of-view and sound settings, saved in local storage</li>
+                <li>In-game PNG capture on <kbd>P</kbd>, backed by 46 passing unit tests</li>
+              </ul>
+            </article>
+
+            <article class="status-card" data-reveal style="--reveal-delay: 80ms">
+              <header class="status-card-head">
+                <span class="status-dot status-dot--clay" aria-hidden="true"></span>
+                <h3>Not yet</h3>
+                <span class="status-count">6</span>
+              </header>
+              <ul class="status-list status-list--plain" role="list">
+                <li>Saving builds — edits reset when the page reloads</li>
+                <li>A seed picker or multiple save slots</li>
+                <li>Touch, gamepad or remappable controls</li>
+                <li>Mobs, survival, crafting, day / night or weather</li>
+                <li>Flowing water, cave lighting and obvious cave entrances</li>
+                <li>Off-main-thread meshing — chunk builds still run on the main thread</li>
+              </ul>
+            </article>
+
+            <div class="status-side">
+              <article class="status-card status-card--next" data-reveal style="--reveal-delay: 140ms">
+                <header class="status-card-head">
+                  <span class="status-dot status-dot--amber" aria-hidden="true"></span>
+                  <h3>Next up</h3>
+                </header>
+                <ol class="status-list status-list--numbered" role="list">
+                  <li>Save worlds and seeds in the browser</li>
+                  <li>Move terrain and meshing into Web Workers</li>
+                  <li>Add landmarks, new blocks and more cave mouths</li>
+                  <li>Input remapping and touch controls</li>
+                </ol>
+              </article>
+
+              <article class="stamp" aria-labelledby="stamp-title" data-reveal style="--reveal-delay: 200ms">
+                <h3 id="stamp-title">Build stamp</h3>
+                <dl class="stamp-list">
+                  <div><dt>Version</dt><dd>0.1.0 · Creative Slice</dd></div>
+                  <div><dt>Seed</dt><dd>2026 · LUMEN-2026</dd></div>
+                  <div><dt>Unit tests</dt><dd>46 passing</dd></div>
+                  <div><dt>Stack</dt><dd>Three.js r187 · Vite 8 · TS 7 · Bun 1.4</dd></div>
+                </dl>
+                <p class="stamp-foot">All checks run locally · 2026-12-15</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── Final call to action ─────────────────────────────────────────── -->
+      <section class="cta theme-dark" id="play" aria-labelledby="cta-title">
+        <div class="container cta-copy" data-reveal>
+          <p class="eyebrow eyebrow--center"><span class="eyebrow-mark" aria-hidden="true"></span>Ready when you are</p>
+          <h2 class="cta-title" id="cta-title">The sun is low.<br />The valley is yours.</h2>
+          <p class="cta-lead">
+            Open the prototype in a new tab and land on Frostpeak Highlands. No download, no sign-up —
+            just a mouse, a keyboard and a browser tab.
+          </p>
+          <div class="cta-actions">
+            <a class="btn btn-primary btn-large" href="./play/index.html" target="_blank" rel="noopener">
+              <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-play" /></svg>
+              Play the prototype
+              <svg class="icon icon-end" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow" /></svg>
+            </a>
+            <a class="btn btn-ghost btn-large" href="#gallery">Back to the screenshots</a>
+          </div>
+          <p class="cta-note">Prototype 0.1.0 · Creative slice · Desktop browser with mouse recommended</p>
+        </div>
+
+        <div class="horizon" aria-hidden="true">
+          <svg viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" focusable="false">
+            <defs>
+              <linearGradient id="horizon-sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#0a2124" />
+                <stop offset="0.34" stop-color="#0f3237" />
+                <stop offset="0.52" stop-color="#1a484c" />
+                <stop offset="0.62" stop-color="#7a5f49" />
+                <stop offset="0.69" stop-color="#d8915a" />
+                <stop offset="0.78" stop-color="#f3b06a" />
+              </linearGradient>
+              <radialGradient id="horizon-sun" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0" stop-color="#ffe6b5" />
+                <stop offset="0.4" stop-color="#ffc56f" stop-opacity="0.82" />
+                <stop offset="1" stop-color="#ffc56f" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <rect width="1440" height="300" fill="url(#horizon-sky)" />
+            <circle cx="900" cy="190" r="180" fill="url(#horizon-sun)" />
+            <circle cx="900" cy="186" r="41" fill="#ffe2a8" />
+            <!-- block clouds -->
+            <g fill="#ffd9a0" opacity="0.42">
+              <rect x="138" y="58" width="154" height="15" />
+              <rect x="170" y="43" width="86" height="15" />
+              <rect x="1226" y="64" width="118" height="14" />
+              <rect x="1262" y="50" width="54" height="14" />
+            </g>
+            <g fill="#ffd9a0" opacity="0.28">
+              <rect x="560" y="84" width="104" height="12" />
+              <rect x="588" y="72" width="50" height="12" />
+              <rect x="1078" y="112" width="88" height="11" />
+              <rect x="1100" y="101" width="44" height="11" />
+            </g>
+            <!-- far ridge, dipped low behind the sun -->
+            <path
+              d="M0 206h60v-18h47v-18h41v-20h45v-18h41v-18h38v8h41v18h37v14h49v12h52v12h49v8h52v6h57v2h60v-4h56v-8h52v4h49v6h45v2h52v2h49v-2h52v-4h49v-10h45v-18h41v-18h38v-14h41v8h45v18h48v14h53v12h56v8V300H0Z"
+              fill="#1b4d50"
+            />
+            <!-- water + sun lane -->
+            <rect x="0" y="210" width="1440" height="90" fill="#1b6268" />
+            <g fill="#3a999c">
+              <rect x="760" y="222" width="120" height="2" opacity="0.7" />
+              <rect x="942" y="226" width="96" height="2" opacity="0.55" />
+              <rect x="770" y="244" width="72" height="2" opacity="0.45" />
+              <rect x="960" y="250" width="64" height="2" opacity="0.35" />
+            </g>
+            <g fill="#ffd48f">
+              <rect x="880" y="215" width="40" height="4" opacity="0.95" />
+              <rect x="868" y="224" width="62" height="4" opacity="0.8" />
+              <rect x="890" y="233" width="26" height="3" opacity="0.72" />
+              <rect x="858" y="242" width="46" height="3" opacity="0.55" />
+              <rect x="906" y="250" width="28" height="3" opacity="0.55" />
+              <rect x="872" y="259" width="52" height="3" opacity="0.42" />
+              <rect x="898" y="269" width="24" height="3" opacity="0.34" />
+            </g>
+            <!-- near land, left -->
+            <path
+              d="M0 300V246h56v-14h48v-18h52v-18h48v-18h48v-18h44v-14h44v6h40v12h40v12h44v16h44v16h48v18h44v20h44v18h48v18h40v18h24V300Z"
+              fill="#0d3437"
+            />
+            <!-- near land, right (lower in the middle so the sun and bay stay open) -->
+            <path
+              d="M800 300v-8h34v-10h33v-10h34v-10h34v-10h33v-10h34v-12h34v-12h33v-14h34v-12h34v-10h34v-6h33v10h34v12h34v12h33v12h34v12h34v14h33v14h34v14V300Z"
+              fill="#0a2a2d"
+            />
+            <!-- block pines on the left ridge -->
+            <g fill="#08262a">
+              <rect x="266" y="132" width="9" height="28" />
+              <rect x="251" y="116" width="39" height="13" />
+              <rect x="259" y="103" width="23" height="13" />
+              <rect x="265" y="92" width="11" height="11" />
+              <rect x="352" y="124" width="8" height="28" />
+              <rect x="340" y="110" width="33" height="12" />
+              <rect x="347" y="98" width="19" height="12" />
+              <rect x="433" y="158" width="8" height="18" />
+              <rect x="423" y="146" width="28" height="10" />
+              <rect x="429" y="136" width="16" height="10" />
+              <rect x="120" y="198" width="7" height="16" />
+              <rect x="110" y="186" width="27" height="10" />
+              <rect x="116" y="177" width="15" height="9" />
+              <rect x="614" y="232" width="7" height="14" />
+              <rect x="604" y="220" width="27" height="10" />
+              <rect x="610" y="212" width="15" height="8" />
+            </g>
+            <!-- block pines on the right ridge -->
+            <g fill="#072327">
+              <rect x="1167" y="146" width="9" height="28" />
+              <rect x="1152" y="130" width="39" height="13" />
+              <rect x="1160" y="117" width="23" height="13" />
+              <rect x="1166" y="106" width="11" height="11" />
+              <rect x="1247" y="174" width="8" height="22" />
+              <rect x="1236" y="160" width="30" height="11" />
+              <rect x="1242" y="149" width="18" height="11" />
+              <rect x="1114" y="172" width="8" height="18" />
+              <rect x="1104" y="160" width="28" height="10" />
+              <rect x="1110" y="151" width="16" height="9" />
+              <rect x="1384" y="224" width="8" height="22" />
+              <rect x="1373" y="212" width="30" height="10" />
+              <rect x="1379" y="201" width="18" height="11" />
+              <rect x="846" y="268" width="7" height="14" />
+              <rect x="836" y="257" width="27" height="9" />
+              <rect x="842" y="248" width="15" height="9" />
+            </g>
+            <!-- foreground block step, blends into the footer -->
+            <path
+              d="M0 300v-16h92v-8h88v4h104v10h96v-6h112v6h104v4h92v-10h100v4h108v6h104v-8h96v6h104v2h88v-8h84v6h68V300Z"
+              fill="#061619"
+            />
+          </svg>
+        </div>
+      </section>
+    </main>
+
+    <!-- ── Footer ─────────────────────────────────────────────────────────── -->
+    <footer class="site-footer theme-dark">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#top" aria-label="LUMENVALE — back to top">
+            <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo-mark" /></svg>
+            <span class="brand-word">LUMEN<span>VALE</span></span>
+          </a>
+          <p class="footer-tagline">A pocket-sized voxel world, yours to reshape.</p>
+          <p class="footer-meta">Prototype 0.1.0 · Creative slice · Seed LUMEN-2026</p>
+        </div>
+
+        <nav class="footer-col" aria-labelledby="footer-explore">
+          <h2 id="footer-explore" class="footer-heading">Explore</h2>
+          <ul role="list">
+            <li><a href="#valley">The valley</a></li>
+            <li><a href="#gallery">Screenshots</a></li>
+            <li><a href="#features">Features</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-col" aria-labelledby="footer-play">
+          <h2 id="footer-play" class="footer-heading">Play &amp; learn</h2>
+          <ul role="list">
+            <li><a href="#controls">Controls</a></li>
+            <li><a href="#tech">Under the hood</a></li>
+            <li><a href="#status">Project status</a></li>
+            <li><a href="./play/index.html" target="_blank" rel="noopener">Play the prototype ↗</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer-col">
+          <h2 class="footer-heading">Small print</h2>
+          <p>
+            LUMENVALE is an original browser-game prototype built with Three.js, TypeScript, Vite and
+            Bun. It is not affiliated with any other block-building game, and every texture, sound and
+            screenshot here comes from this project.
+          </p>
+          <p class="footer-fine">No trackers · No external requests · No account</p>
+        </div>
+      </div>
+
+      <div class="container footer-bottom">
+        <p>© 2026 LUMENVALE · Creative Slice 0.1.0</p>
+        <p class="footer-bottom-note">Captured at 1440 × 900 from the running prototype</p>
+        <a class="footer-top-link" href="#top">Back to top ↑</a>
+      </div>
+    </footer>
+
+    <!-- ── Screenshot lightbox (progressive enhancement) ──────────────────── -->
+    <dialog id="lightbox" class="lightbox theme-dark" aria-labelledby="lightbox-title">
+      <div class="lightbox-inner">
+        <div class="lightbox-bar">
+          <div>
+            <p class="lightbox-kicker">Screenshot</p>
+            <h2 id="lightbox-title" class="lightbox-title">Capture</h2>
+          </div>
+          <button class="lightbox-close" type="button" data-lightbox-close>
+            <svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><use href="#i-close" /></svg>
+            <span class="sr-only">Close full-size screenshot</span>
+          </button>
+        </div>
+        <div class="lightbox-media">
+          <img data-lightbox-img src="./screenshots/in-game.png" width="1440" height="900" alt="" />
+        </div>
+        <p class="lightbox-caption" data-lightbox-caption></p>
+      </div>
+    </dialog>
+  </body>
+</html>

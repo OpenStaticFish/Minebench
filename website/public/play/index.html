@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1c21" />
+    <meta
+      name="description"
+      content="Lumenvale is an original browser-based voxel sandbox prototype with procedural terrain, creative flight and block building."
+    />
+    <title>LUMENVALE — Creative Voxel Sandbox</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script type="module" crossorigin src="./assets/index-BFypOqUa.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Bw-HRhrs.css">
+  </head>
+  <body data-state="menu" data-ready="0">
+    <div id="app">
+      <canvas
+        id="game-canvas"
+        tabindex="-1"
+        aria-label="Lumenvale voxel world viewport"
+      ></canvas>
+      <div class="viewport-vignette" aria-hidden="true"></div>
+
+      <!-- ───────────────────────── Main Menu ───────────────────────── -->
+      <section
+        id="main-menu"
+        class="overlay menu-screen"
+        aria-labelledby="game-title"
+      >
+        <div class="menu-shade" aria-hidden="true"></div>
+        <div class="menu-layout">
+          <header class="brand-block">
+            <p class="brand-kicker">
+              <span class="kicker-pip" aria-hidden="true"></span>
+              ORIGINAL VOXEL SANDBOX <span class="kicker-sep">/</span> PROTOTYPE 0.1
+            </p>
+            <div class="brand-title-row">
+              <div class="brand-glyph" aria-hidden="true">
+                <svg viewBox="0 0 88 88" role="presentation">
+                  <defs>
+                    <linearGradient id="glyphTop" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#ffe8aa" />
+                      <stop offset="1" stop-color="#ffb45e" />
+                    </linearGradient>
+                  </defs>
+                  <g stroke="#09181d" stroke-width="2.6" stroke-linejoin="round">
+                    <path d="M44 7 79 25 44 43 9 25Z" fill="url(#glyphTop)" />
+                    <path d="M9 25 44 43 44 80 9 62Z" fill="#34a59a" />
+                    <path d="M44 43 79 25 79 62 44 80Z" fill="#175e68" />
+                    <path
+                      d="M15 43h9v7h8v8h-9v7h-8z"
+                      fill="#74dfc0"
+                      stroke="none"
+                      opacity=".8"
+                    />
+                    <path
+                      d="M51 57h8v-7h9v7h6v11H51z"
+                      fill="#0e4752"
+                      stroke="none"
+                      opacity=".85"
+                    />
+                    <path d="M44 17 54 22 44 27 34 22Z" fill="#fff6d4" stroke="none" />
+                    <path
+                      d="M44 29v7m-4-3 4 4 4-4"
+                      fill="none"
+                      stroke="#09181d"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                    />
+                  </g>
+                </svg>
+              </div>
+              <h1 id="game-title" class="game-title">LUMEN<span>VALE</span></h1>
+            </div>
+            <p class="tagline">
+              A pocket-sized voxel world,<br />
+              yours to reshape.
+            </p>
+
+            <nav class="menu-actions" aria-label="Main menu">
+              <button id="btn-play" class="btn btn-primary btn-hero" type="button">
+                <span class="btn-play-glyph" aria-hidden="true">▶</span>
+                <span class="btn-hero-text">
+                  <span class="btn-hero-label">Enter World</span>
+                  <span class="btn-hero-sub">Step into the valley</span>
+                </span>
+                <span class="btn-hero-arrow" aria-hidden="true">→</span>
+              </button>
+              <div class="menu-secondary">
+                <button id="btn-menu-controls" class="btn btn-secondary" type="button">
+                  How to Play
+                </button>
+                <button id="btn-menu-settings" class="btn btn-secondary" type="button">
+                  Settings
+                </button>
+              </div>
+            </nav>
+
+            <ul class="feature-strip" aria-label="Prototype highlights">
+              <li><span aria-hidden="true">◆</span> Seeded terrain</li>
+              <li><span aria-hidden="true">◆</span> Creative flight</li>
+              <li><span aria-hidden="true">◆</span> Instant building</li>
+            </ul>
+          </header>
+
+          <aside class="world-card" aria-label="World snapshot">
+            <div class="world-card-head">
+              <span>World snapshot</span>
+              <span class="live-tag"><i aria-hidden="true"></i> Live</span>
+            </div>
+            <dl class="world-card-rows">
+              <div>
+                <dt>Seed</dt>
+                <dd id="menu-seed-label">LUMEN-2026</dd>
+              </div>
+              <div>
+                <dt>Spawn</dt>
+                <dd id="menu-biome-label">Glowleaf Woodland</dd>
+              </div>
+              <div>
+                <dt>Mode</dt>
+                <dd>Creative · Unbounded</dd>
+              </div>
+            </dl>
+            <div class="world-card-foot">
+              <span class="card-key">Tip</span>
+              <span>Double-tap <kbd>Space</kbd> to take flight. Press <kbd>P</kbd> to save a frame.</span>
+            </div>
+          </aside>
+        </div>
+        <footer class="menu-footer">
+          <span class="footer-brand">LUMENVALE <span>·</span> Creative Slice 0.1.0</span>
+          <span class="footer-hint"><kbd>Enter</kbd> to play <span>·</span> <kbd>H</kbd> for controls</span>
+          <span class="footer-tech">Three.js <span>+</span> Bun <span>+</span> TypeScript</span>
+        </footer>
+      </section>
+
+      <!-- ───────────────────────── In-game HUD ───────────────────────── -->
+      <div id="hud" class="hud" aria-label="In-game HUD" hidden>
+        <div class="hud-top-left">
+          <div class="hud-brand">
+            <span class="hud-brand-pip" aria-hidden="true"></span>
+            LUMENVALE
+            <span class="hud-mode-tag">CREATIVE</span>
+          </div>
+          <div class="hud-pill-row">
+            <span id="hud-mode-pill" class="hud-pill hud-pill-mode">
+              <span class="mode-icon" aria-hidden="true">▲</span>
+              <span id="hud-mode-text">ON FOOT</span>
+            </span>
+            <span id="hud-biome-pill" class="hud-pill hud-pill-muted">Glowleaf Woodland</span>
+          </div>
+        </div>
+
+        <div class="hud-top-right">
+          <div class="hud-button-row">
+            <button
+              id="btn-screenshot"
+              class="hud-btn"
+              type="button"
+              title="Capture the current frame as PNG (P)"
+              aria-label="Capture screenshot of current frame"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M4 8.5h3l1.4-2.2h7.2L17 8.5h3a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5a1 1 0 0 1 1-1Z"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linejoin="round"
+                />
+                <circle cx="12" cy="13.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8" />
+              </svg>
+              <span>Capture</span>
+              <kbd>P</kbd>
+            </button>
+            <button
+              id="btn-pause"
+              class="hud-btn"
+              type="button"
+              title="Pause and release the mouse (Esc)"
+              aria-label="Pause game"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 6v12M16 6v12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+              </svg>
+              <span>Pause</span>
+              <kbd>Esc</kbd>
+            </button>
+          </div>
+          <div id="hud-coords" class="hud-coords">X 0 · Y 40 · Z 0</div>
+        </div>
+
+        <div id="crosshair" class="crosshair" aria-hidden="true">
+          <span class="cross-bar cross-bar-h"></span>
+          <span class="cross-bar cross-bar-v"></span>
+          <span class="cross-dot"></span>
+        </div>
+
+        <div id="pointer-hint" class="pointer-hint" role="status" hidden>
+          Click the view to capture the mouse
+        </div>
+
+        <div class="hud-bottom">
+          <div class="selected-readout">
+            <span id="selected-index" class="selected-index">01</span>
+            <span class="selected-divider" aria-hidden="true"></span>
+            <span id="selected-name" class="selected-name">Meadow Turf</span>
+          </div>
+          <div id="hotbar" class="hotbar" role="toolbar" aria-label="Block hotbar"></div>
+          <div class="hud-control-hints" aria-label="Controls quick reference">
+            <span><kbd>LMB</kbd> Break</span>
+            <span><kbd>RMB</kbd> Place</span>
+            <span><kbd>1–8</kbd> / <kbd>Wheel</kbd> Select</span>
+            <span><kbd>Esc</kbd> Pause</span>
+          </div>
+        </div>
+
+        <div id="water-tint" class="water-tint" aria-hidden="true"></div>
+      </div>
+
+      <!-- ───────────────────────── Loading veil ───────────────────────── -->
+      <div id="loading-veil" class="loading-veil" role="status" aria-live="polite">
+        <div class="loader-panel">
+          <div class="loader-cube" aria-hidden="true">
+            <span class="cube-face cube-top"></span>
+            <span class="cube-face cube-left"></span>
+            <span class="cube-face cube-right"></span>
+          </div>
+          <div id="loader-title" class="loader-title">Shaping the valley</div>
+          <div class="loader-bar" aria-hidden="true">
+            <span id="loader-progress" class="loader-progress"></span>
+          </div>
+          <div id="loader-meta" class="loader-meta">Generating terrain and chunk meshes…</div>
+        </div>
+      </div>
+
+      <!-- ───────────────────────── Pause menu ───────────────────────── -->
+      <section id="pause-menu" class="overlay pause-screen" aria-labelledby="pause-title" hidden>
+        <div class="pause-panel" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+          <p class="modal-kicker"><span aria-hidden="true">❚❚</span> World paused</p>
+          <h2 id="pause-title" class="modal-title">Taking a breath</h2>
+          <p class="modal-sub">The valley waits for you. Nothing is lost.</p>
+          <div class="pause-actions">
+            <button id="btn-resume" class="btn btn-primary btn-wide" type="button">
+              Resume Exploring
+            </button>
+            <div class="pause-secondary-grid">
+              <button id="btn-pause-settings" class="btn btn-secondary" type="button">
+                Settings
+              </button>
+              <button id="btn-pause-controls" class="btn btn-secondary" type="button">
+                How to Play
+              </button>
+              <button id="btn-pause-capture" class="btn btn-secondary" type="button">
+                Capture Frame
+              </button>
+              <button id="btn-quit" class="btn btn-quiet" type="button">
+                Exit to Menu
+              </button>
+            </div>
+          </div>
+          <div class="pause-stats" id="pause-stats" aria-live="off"></div>
+        </div>
+      </section>
+
+      <!-- ───────────────────────── Help dialog ───────────────────────── -->
+      <dialog id="dialog-help" class="game-dialog" aria-labelledby="help-title">
+        <div class="dialog-head">
+          <div>
+            <p class="modal-kicker">Field guide</p>
+            <h2 id="help-title" class="dialog-title">How to Play</h2>
+          </div>
+          <button class="dialog-close" type="button" data-close-dialog aria-label="Close controls">
+            <span aria-hidden="true">×</span>
+          </button>
+        </div>
+        <div class="dialog-body help-grid">
+          <section class="help-section" aria-labelledby="help-move">
+            <h3 id="help-move"><span class="help-number">01</span> Move & explore</h3>
+            <dl class="key-list">
+              <div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Walk or fly horizontally</dd></div>
+              <div><dt><kbd>Mouse</kbd></dt><dd>Look around (click the view to capture the mouse)</dd></div>
+              <div><dt><kbd>Space</kbd></dt><dd>Jump on foot · swim up · rise while flying</dd></div>
+              <div><dt><kbd>Space</kbd><kbd>Space</kbd></dt><dd>Double-tap to toggle creative flight (or press <kbd>F</kbd>)</dd></div>
+              <div><dt><kbd>Shift</kbd></dt><dd>Sprint on foot · descend while flying (<kbd>Ctrl</kbd> also works)</dd></div>
+              <div><dt><kbd>Esc</kbd></dt><dd>Pause, release the mouse and open the menu</dd></div>
+            </dl>
+          </section>
+          <section class="help-section" aria-labelledby="help-build">
+            <h3 id="help-build"><span class="help-number">02</span> Shape the world</h3>
+            <dl class="key-list">
+              <div><dt><kbd>LMB</kbd></dt><dd>Break the highlighted block (hold to keep mining)</dd></div>
+              <div><dt><kbd>RMB</kbd></dt><dd>Place the selected block against a face (hold to repeat)</dd></div>
+              <div><dt><kbd>1</kbd>–<kbd>8</kbd></dt><dd>Pick a block from the hotbar</dd></div>
+              <div><dt><kbd>Wheel</kbd></dt><dd>Cycle through hotbar blocks</dd></div>
+              <div><dt><kbd>P</kbd></dt><dd>Save a PNG of the current 3D frame</dd></div>
+            </dl>
+            <p class="help-note">
+              You cannot place a block inside your own body. Water is transparent to the build ray, so
+              you can freely build across shallows.
+            </p>
+          </section>
+        </div>
+        <div class="dialog-foot">
+          <span class="foot-key">Tip</span>
+          <span>
+            Look for <strong>Sunstone</strong> flecks deep underground, and double-tap
+            <kbd>Space</kbd> to hop over hills in a blink.
+          </span>
+          <button class="btn btn-primary btn-small" type="button" data-close-dialog>Got it</button>
+        </div>
+      </dialog>
+
+      <!-- ───────────────────────── Settings dialog ───────────────────────── -->
+      <dialog id="dialog-settings" class="game-dialog" aria-labelledby="settings-title">
+        <div class="dialog-head">
+          <div>
+            <p class="modal-kicker">Tune your view</p>
+            <h2 id="settings-title" class="dialog-title">Settings</h2>
+          </div>
+          <button class="dialog-close" type="button" data-close-dialog aria-label="Close settings">
+            <span aria-hidden="true">×</span>
+          </button>
+        </div>
+        <div class="dialog-body settings-body">
+          <div class="setting-row">
+            <div class="setting-copy">
+              <label for="setting-view-distance">View distance</label>
+              <p>How far chunk terrain streams around you. Applies immediately.</p>
+            </div>
+            <div class="setting-control">
+              <input
+                id="setting-view-distance"
+                type="range"
+                min="3"
+                max="8"
+                step="1"
+                value="6"
+                aria-describedby="setting-view-distance-help"
+              />
+              <output id="setting-view-distance-value" class="setting-value" for="setting-view-distance">
+                6 chunks · 96 blocks
+              </output>
+              <span id="setting-view-distance-help" class="sr-only"
+                >Minimum 3 chunks, maximum 8 chunks</span
+              >
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-copy">
+              <label for="setting-sensitivity">Mouse sensitivity</label>
+              <p>Controls how quickly the camera turns with mouse movement.</p>
+            </div>
+            <div class="setting-control">
+              <input
+                id="setting-sensitivity"
+                type="range"
+                min="0.25"
+                max="2.5"
+                step="0.05"
+                value="1"
+              />
+              <output id="setting-sensitivity-value" class="setting-value" for="setting-sensitivity">
+                1.00×
+              </output>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-copy">
+              <label for="setting-fov">Field of view</label>
+              <p>Wider angles show more of the valley at once.</p>
+            </div>
+            <div class="setting-control">
+              <input id="setting-fov" type="range" min="65" max="100" step="1" value="78" />
+              <output id="setting-fov-value" class="setting-value" for="setting-fov">78°</output>
+            </div>
+          </div>
+
+          <div class="setting-row setting-row-toggle">
+            <div class="setting-copy">
+              <label for="setting-sound">Sound effects</label>
+              <p>Soft synthesized feedback for building, UI and flight.</p>
+            </div>
+            <div class="setting-control setting-control-toggle">
+              <label class="switch">
+                <input id="setting-sound" type="checkbox" checked />
+                <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+                <span id="setting-sound-value" class="switch-label">On</span>
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="dialog-foot">
+          <button id="btn-settings-reset" class="btn btn-quiet btn-small" type="button">
+            Reset defaults
+          </button>
+          <div class="dialog-foot-spacer"></div>
+          <span class="settings-saved-note">Saved automatically</span>
+          <button class="btn btn-primary btn-small" type="button" data-close-dialog>Done</button>
+        </div>
+      </dialog>
+
+      <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+      <div id="webgl-error" class="webgl-error" role="alert" hidden>
+        <h2>WebGL could not start</h2>
+        <p>
+          Lumenvale needs a modern desktop browser with WebGL 2 enabled. Try updating your browser or
+          turning on hardware acceleration, then reload this page.
+        </p>
+      </div>
+    </div>
+  </body>
+</html>

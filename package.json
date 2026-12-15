@@ -1,12 +1,28 @@
 {
-  "name": "model-craft-test",
-  "module": "index.ts",
-  "type": "module",
+  "name": "lumenvale",
+  "version": "0.1.0",
+  "description": "LUMENVALE — an original browser WebGL voxel sandbox prototype built with Three.js, Vite, TypeScript and Bun.",
   "private": true,
-  "devDependencies": {
-    "@types/bun": "latest"
+  "type": "module",
+  "scripts": {
+    "dev": "bun run scripts/dev-all.ts",
+    "dev:game": "vite --host 127.0.0.1",
+    "dev:site": "bun run --cwd website dev",
+    "build": "bun run typecheck && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "check": "bun run typecheck && bun test",
+    "screenshot": "bun run scripts/screenshot.ts"
   },
-  "peerDependencies": {
-    "typescript": "^5"
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/three": "^0.187.0",
+    "playwright-core": "^1.66.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4"
   }
 }
